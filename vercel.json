@@ -2,9 +2,22 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "cleanUrls": true,
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/privacidad",
+      "destination": "/privacidad.html"
+    },
+    {
+      "source": "/politica-de-privacidad",
+      "destination": "/privacidad.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacidad.html"
+    },
+    {
+      "source": "/((?!privacidad|politica-de-privacidad|privacy|assets|favicon|.*\\..*).*)",
       "destination": "/index.html"
     }
   ]
