@@ -184,10 +184,36 @@ export const SettingsView: React.FC = () => {
         </div>
       </div>
 
+      {/* Titularidad y Derechos de Autor */}
+      <div className="bg-gradient-to-br from-migra-primary/5 via-white to-amber-500/5 dark:from-slate-900/60 dark:to-slate-800/40 rounded-3xl p-5 border border-slate-200/80 dark:border-migra-darkBorder shadow-xs space-y-2.5">
+        <div className="flex items-center gap-2 text-migra-primary dark:text-sky-400">
+          <ShieldCheck className="w-5 h-5 text-migra-secondary" />
+          <h4 className="font-extrabold text-xs uppercase tracking-wider">
+            Titularidad y Propiedad Intelectual
+          </h4>
+        </div>
+        <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+          <strong>Guía Migraciones Perú</strong> es una obra de autoría, creación y propiedad intelectual exclusiva de <strong>EBYZOM E.I.R.L.</strong> Todos los derechos de diseño, desarrollo, algoritmos y compilación de guías se encuentran debidamente protegidos.
+        </p>
+        <div className="pt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400 border-t border-slate-200/60 dark:border-slate-800">
+          <span>Titular Legal: <strong>EBYZOM E.I.R.L.</strong></span>
+          <span className="font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-md">
+            Creador y Dueño Oficial
+          </span>
+        </div>
+      </div>
+
       {/* Footer Info */}
-      <div className="text-center text-xs text-slate-400 space-y-1 pt-2">
-        <p>Hecho con ❤️ para la comunidad en Perú</p>
-        <p className="text-[10px]">ID de Paquete: <code>com.migraperu.app</code></p>
+      <div className="text-center text-xs text-slate-500 dark:text-slate-400 space-y-1 pt-3 pb-4">
+        <p className="font-bold text-slate-800 dark:text-slate-200 text-xs">
+          © 2026 EBYZOM E.I.R.L. Todos los derechos reservados.
+        </p>
+        <p className="text-[11px]">
+          Creador y titular de la aplicación Guía Migraciones Perú.
+        </p>
+        <p className="text-[10px] text-slate-400">
+          ID de Paquete: <code>com.migraperu.app</code> • Hecho con ❤️ en Perú
+        </p>
       </div>
 
       {/* Privacy Policy Modal */}

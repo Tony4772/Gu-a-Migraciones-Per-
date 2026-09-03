@@ -27,10 +27,10 @@ export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({ isOpen, 
       <div className="space-y-4 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
         <section className="space-y-1.5">
           <h4 className="font-bold text-slate-900 dark:text-white text-sm">
-            1. Identidad y Naturaleza de la Aplicación
+            1. Identidad, Creación y Titularidad de la Aplicación
           </h4>
           <p>
-            <strong>Guía Migraciones Perú</strong> es una aplicación informativa, didáctica y de asistencia ciudadana desarrollada de manera independiente.
+            <strong>Guía Migraciones Perú</strong> es una aplicación informativa, didáctica y de asistencia ciudadana creada, desarrollada y de titularidad exclusiva de la persona jurídica <strong>EBYZOM E.I.R.L.</strong> Todos los derechos de propiedad intelectual, autoría, compilación de datos y diseño pertenecen a <strong>EBYZOM E.I.R.L.</strong>
           </p>
           <p className="bg-amber-500/10 p-2.5 rounded-xl text-amber-900 dark:text-amber-200 border border-amber-500/20 font-medium">
             <strong>Descargo de Responsabilidad:</strong> Esta aplicación NO es una aplicación oficial de la Superintendencia Nacional de Migraciones ni del Estado Peruano. No representamos a ninguna entidad gubernamental. Todos los trámites oficiales deben ser realizados exclusivamente a través de los portales gubernamentales oficiales (agenciavirtual.migraciones.gob.pe y pagalo.pe).
@@ -85,11 +85,16 @@ export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({ isOpen, 
 
         <section className="space-y-1.5">
           <h4 className="font-bold text-slate-900 dark:text-white text-sm">
-            5. Contacto y Soporte
+            5. Titular y Contacto Oficial
           </h4>
           <p>
-            Para consultas sobre la aplicación, sugerencias o soporte técnico, puede contactarse al correo: <code>contacto@migraperu.app</code>.
+            Para consultas legales, de soporte o sobre los derechos de autor de esta obra:
           </p>
+          <div className="bg-slate-100 dark:bg-slate-900 p-2.5 rounded-xl space-y-0.5 text-[11px]">
+            <p><strong>Titular:</strong> EBYZOM E.I.R.L.</p>
+            <p><strong>Contacto:</strong> <code>contacto@ebyzom.com</code> / <code>contacto@migraperu.app</code></p>
+            <p><strong>Jurisdicción:</strong> República del Perú</p>
+          </div>
         </section>
       </div>
     </Modal>

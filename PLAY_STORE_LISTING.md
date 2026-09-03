@@ -16,6 +16,12 @@
 * **Clasificación de Contenido:**  
   `Para todos` (PEGI 3 / Everyone)
 
+* **Desarrollador / Titular Legal:**  
+  `EBYZOM E.I.R.L.`
+
+* **Copyright:**  
+  `© 2026 EBYZOM E.I.R.L. Todos los derechos reservados.`
+
 * **Palabras Clave (ASO):**  
   `migraciones peru`, `pasaporte peruano`, `prorroga de residencia`, `carnet de extranjeria`, `simulador multas`, `pagalo pe`, `agencia digital`, `cpp`, `citas migraciones`
 
