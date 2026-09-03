@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Search, ChevronRight, CheckCircle2, CreditCard, Sparkles, Filter } from 'lucide-react';
+import { Search, ChevronRight, CheckCircle2, CreditCard, Sparkles, Filter, BookmarkPlus } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { TRAMITES_LIST } from '../../data/tramitesData';
 import { Tramite, TramiteCategory } from '../../types/tramites';
@@ -14,12 +14,13 @@ export const TramitesListView: React.FC<TramitesListViewProps> = ({ onSelectTram
   const { checklists, searchQuery, setSearchQuery } = useApp();
   const [selectedCategory, setSelectedCategory] = useState<string>('todos');
 
-  const categories: { id: string; label: string }[] = [
-    { id: 'todos', label: 'Todos' },
-    { id: 'pasaporte', label: 'Pasaporte' },
-    { id: 'residencia', label: 'Residencia' },
-    { id: 'calidad', label: 'Calidad Migratoria' },
-    { id: 'biometrico', label: 'Biométrico' },
+  const categories: { id: string; label: string; count: number }[] = [
+    { id: 'todos', label: 'Todos', count: TRAMITES_LIST.length },
+    { id: 'residencia', label: 'Residencia & Calidades', count: TRAMITES_LIST.filter(t => t.category === 'residencia').length },
+    { id: 'pasaporte', label: 'Pasaportes & Menores', count: TRAMITES_LIST.filter(t => t.category === 'pasaporte').length },
+    { id: 'biometrico', label: 'Biometría & Carnés', count: TRAMITES_LIST.filter(t => t.category === 'biometrico').length },
+    { id: 'viajes', label: 'Permisos & Viajes', count: TRAMITES_LIST.filter(t => t.category === 'viajes').length },
+    { id: 'nacionalizacion', label: 'Nacionalización', count: TRAMITES_LIST.filter(t => t.category === 'nacionalizacion').length },
   ];
 
   const filteredTramites = TRAMITES_LIST.filter(t => {
@@ -28,7 +29,8 @@ export const TramitesListView: React.FC<TramitesListViewProps> = ({ onSelectTram
       searchQuery.trim() === '' ||
       t.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       t.shortTitle.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      t.overview.toLowerCase().includes(searchQuery.toLowerCase());
+      t.overview.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      t.badge.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesCategory && matchesSearch;
   });
 
@@ -42,7 +44,7 @@ export const TramitesListView: React.FC<TramitesListViewProps> = ({ onSelectTram
             type="text"
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
-            placeholder="Buscar trámite, pasaporte, prórroga, pagos..."
+            placeholder="Buscar entre todos los trámites (ej: CPP, Prórroga, Pasaporte, CMM, RUC)..."
             className="w-full pl-10 pr-4 py-2.5 bg-white dark:bg-migra-darkCard border border-slate-200/80 dark:border-migra-darkBorder rounded-2xl text-xs sm:text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-migra-primary shadow-xs"
           />
           {searchQuery && (
@@ -61,16 +63,38 @@ export const TramitesListView: React.FC<TramitesListViewProps> = ({ onSelectTram
             <button
               key={cat.id}
               onClick={() => setSelectedCategory(cat.id)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
+              className={`px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 ${
                 selectedCategory === cat.id
                   ? 'bg-migra-primary text-white dark:bg-sky-500 shadow-xs'
                   : 'bg-white dark:bg-migra-darkCard text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-migra-darkBorder hover:bg-slate-100'
               }`}
             >
-              {cat.label}
+              <span>{cat.label}</span>
+              <span
+                className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
+                  selectedCategory === cat.id
+                    ? 'bg-white/20 text-white'
+                    : 'bg-slate-100 dark:bg-slate-800 text-slate-500'
+                }`}
+              >
+                {cat.count}
+              </span>
             </button>
           ))}
         </div>
+      </div>
+
+      {/* Results summary */}
+      <div className="flex items-center justify-between px-1 text-xs text-slate-500 dark:text-slate-400">
+        <span>Mostrando <strong>{filteredTramites.length}</strong> trámites oficiales</span>
+        {selectedCategory !== 'todos' && (
+          <button
+            onClick={() => setSelectedCategory('todos')}
+            className="text-migra-secondary font-semibold hover:underline"
+          >
+            Ver todos
+          </button>
+        )}
       </div>
 
       {/* Trámites List */}
@@ -81,7 +105,7 @@ export const TramitesListView: React.FC<TramitesListViewProps> = ({ onSelectTram
               No se encontraron trámites con esa búsqueda.
             </p>
             <p className="text-xs text-slate-500">
-              Prueba buscando por "Pasaporte", "Prórroga" o "Biométrico".
+              Prueba buscando por "Pasaporte", "Prórroga", "CPP", "Trabajador" o "Nacionalidad".
             </p>
           </div>
         ) : (
@@ -99,9 +123,12 @@ export const TramitesListView: React.FC<TramitesListViewProps> = ({ onSelectTram
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="space-y-1">
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-1.5 flex-wrap">
                       <Badge variant="secondary">{tramite.badge}</Badge>
                       <Badge variant="primary">{tramite.targetAudience}</Badge>
+                      <span className="text-[10px] text-slate-400 font-medium">
+                        ⏱ {tramite.estimatedDuration}
+                      </span>
                     </div>
                     <h3 className="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white leading-tight">
                       {tramite.title}
@@ -120,10 +147,12 @@ export const TramitesListView: React.FC<TramitesListViewProps> = ({ onSelectTram
                     <div className="flex items-center gap-1 text-slate-700 dark:text-slate-300">
                       <CreditCard className="w-3.5 h-3.5 text-migra-secondary" />
                       <span className="font-bold">{formatPEN(tramite.pagaloFee.amount)}</span>
-                      <span className="text-[10px] text-slate-400">({tramite.pagaloFee.code})</span>
+                      <span className="text-[10px] text-slate-400 font-mono">({tramite.pagaloFee.code})</span>
                     </div>
                   ) : (
-                    <span className="text-[10px] text-slate-400">Sin costo directo</span>
+                    <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-bold">
+                      Trámite Gratuito
+                    </span>
                   )}
 
                   {completedCount > 0 ? (
@@ -133,7 +162,7 @@ export const TramitesListView: React.FC<TramitesListViewProps> = ({ onSelectTram
                     </div>
                   ) : (
                     <span className="text-[11px] text-slate-400">
-                      {totalCount} requisitos
+                      {totalCount} requisitos a verificar
                     </span>
                   )}
                 </div>

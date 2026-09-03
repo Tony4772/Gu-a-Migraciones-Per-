@@ -1,4 +1,12 @@
-export type TramiteCategory = 'pasaporte' | 'residencia' | 'calidad' | 'biometrico' | 'regularizacion' | 'nacionalizacion';
+export type TramiteCategory =
+  | 'todos'
+  | 'residencia'
+  | 'pasaporte'
+  | 'calidad'
+  | 'biometrico'
+  | 'viajes'
+  | 'nacionalizacion'
+  | 'regularizacion';
 
 export interface RequirementItem {
   id: string;
@@ -27,7 +35,7 @@ export interface StepGuide {
   title: string;
   shortDesc: string;
   fullInstruction: string;
-  platform: 'Agencia Digital' | 'Págalo.pe' | 'Presencial' | 'SUNAT' | 'Banco de la Nación';
+  platform: 'Agencia Digital' | 'Págalo.pe' | 'Presencial' | 'SUNAT' | 'Banco de la Nación' | 'INTERPOL' | 'Notaría / RENIEC';
   directLink?: string;
   tips: string[];
   warningNote?: string;
@@ -54,8 +62,8 @@ export interface Tramite {
 
 export interface UserChecklistState {
   tramiteId: string;
-  completedRequirements: string[]; // requirement IDs
-  completedSteps: number[]; // step numbers
+  completedRequirements: string[];
+  completedSteps: number[];
   userNotes: string;
   updatedAt: string;
 }
