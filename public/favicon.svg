@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="128" fill="#0B2840"/>
+  <!-- Passport Book Base -->
+  <path d="M140 100C140 88.9543 148.954 80 160 80H352C363.046 80 372 88.9543 372 100V412C372 423.046 363.046 432 352 432H160C148.954 432 140 423.046 140 412V100Z" fill="#C8102E"/>
+  <!-- Peruvian Sun / Seal accent -->
+  <circle cx="256" cy="230" r="54" fill="#D4AF37" stroke="#FFFFFF" stroke-width="6"/>
+  <path d="M256 195V265M221 230H291M231 205L281 255M231 255L281 205" stroke="#0B2840" stroke-width="5" stroke-linecap="round"/>
+  <!-- Emblem Lines -->
+  <rect x="180" y="320" width="152" height="10" rx="5" fill="#FFFFFF"/>
+  <rect x="200" y="344" width="112" height="8" rx="4" fill="#D4AF37"/>
+  <!-- Biometric Emblem -->
+  <rect x="226" y="375" width="60" height="24" rx="6" fill="#0B2840"/>
+  <circle cx="256" cy="387" r="5" fill="#D4AF37"/>
+  <line x1="226" y1="387" x2="286" y2="387" stroke="#D4AF37" stroke-width="2"/>
+</svg>
