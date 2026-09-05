@@ -2,6 +2,6 @@
 <resources>
     <string name="app_name">Guía Migraciones Perú</string>
     <string name="title_activity_main">Guía Migraciones Perú</string>
-    <string name="package_name">com.migraperu.app</string>
-    <string name="custom_url_scheme">com.migraperu.app</string>
+    <string name="package_name">com.ebyzom.guiamigraccionesperu</string>
+    <string name="custom_url_scheme">com.ebyzom.guiamigraccionesperu</string>
 </resources>

@@ -4,6 +4,7 @@ import { UserChecklistState } from '../types/tramites';
 import { ExpedienteUsuario, AppNotification } from '../types/sedes';
 import { FraccionamientoSimulationResult } from '../types/fraccionamiento';
 import { triggerHaptic } from '../utils/formatters';
+import { notificationsService } from '../utils/notifications';
 
 export type NavTab = 'home' | 'tramites' | 'simuladores' | 'sedes' | 'mis-tramites' | 'settings';
 
@@ -22,6 +23,7 @@ interface AppContextType {
   addExpediente: (exp: Omit<ExpedienteUsuario, 'id' | 'fechaCreacion'>) => void;
   updateExpediente: (id: string, updates: Partial<ExpedienteUsuario>) => void;
   deleteExpediente: (id: string) => void;
+  clearUserData: () => Promise<void>;
   
   // Checklists
   checklists: Record<string, UserChecklistState>;
@@ -119,6 +121,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const setActiveTab = (tab: NavTab) => {
     triggerHaptic();
+    if (tab !== 'tramites') {
+      setSelectedTramiteId(null);
+    }
     setActiveTabState(tab);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -149,6 +154,21 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const updated = [newExp, ...expedientes];
     setExpedientes(updated);
     storage.set(STORAGE_KEYS.EXPEDIENTES, updated);
+    if (exp.recordatorioActivo) {
+      const reminderDate = [exp.fechaCita, exp.fechaVencimientoResidencia]
+        .filter((date): date is string => Boolean(date))
+        .map(date => new Date(`${date}T09:00:00`))
+        .filter(date => date.getTime() > Date.now())
+        .sort((a, b) => a.getTime() - b.getTime())[0];
+      if (reminderDate) {
+        void notificationsService.scheduleReminder(
+          Math.abs(Date.now() % 2147483647),
+          `Recordatorio: ${exp.tramiteTitulo}`,
+          'Revisa la fecha registrada en Mi Carpeta.',
+          reminderDate
+        );
+      }
+    }
     triggerHaptic();
   };
 
@@ -163,6 +183,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setExpedientes(updated);
     storage.set(STORAGE_KEYS.EXPEDIENTES, updated);
     triggerHaptic();
+  };
+
+  const clearUserData = async () => {
+    await storage.clear(Object.values(STORAGE_KEYS));
+    setExpedientes([]);
+    setChecklists({});
+    setSavedSimulations([]);
+    setNotifications([]);
+    setDarkMode(false);
+    setDisclaimerDismissedState(false);
+    document.documentElement.classList.remove('dark');
   };
 
   // Checklists handlers
@@ -286,6 +317,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         addExpediente,
         updateExpediente,
         deleteExpediente,
+        clearUserData,
         checklists,
         toggleRequirement,
         toggleStep,

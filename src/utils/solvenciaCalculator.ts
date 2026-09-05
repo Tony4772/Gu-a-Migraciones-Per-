@@ -48,6 +48,15 @@ export function evaluateSolvencia(params: SolvenciaEvaluationParams): SolvenciaE
       nivelRiesgo = 'alto';
       observaciones.push('Es indispensable contar con un contrato de trabajo formal para sustentar ingresos de 5ta categoría.');
     }
+  } else if (params.tipoIngreso === 'mixto') {
+    documentosRequeridos.push('Ficha RUC actualizada de SUNAT (Estado: Activo y Habido).');
+    documentosRequeridos.push('Recibos por Honorarios Electrónicos y últimas 3 boletas de pago.');
+    documentosRequeridos.push('Contrato de trabajo o documento que sustente la relación laboral.');
+    if (!params.tieneContratoTrabajo) {
+      aprobado = false;
+      nivelRiesgo = 'alto';
+      observaciones.push('Para ingresos mixtos debes sustentar tanto la actividad independiente como la relación laboral.');
+    }
   } else if (params.tipoIngreso === 'ahorros' || params.tipoIngreso === 'remesas') {
     documentosRequeridos.push('Estados de cuenta bancarios de entidad financiera peruana supervisada por la SBS (últimos 3 a 6 meses).');
     documentosRequeridos.push('Declaración jurada de origen lícito de los fondos.');

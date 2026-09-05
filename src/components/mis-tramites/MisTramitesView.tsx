@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   FolderClock,
   Plus,
@@ -18,11 +18,27 @@ import { Badge } from '../common/Badge';
 import { NewExpedienteModal } from './NewExpedienteModal';
 import { formatDate, formatPEN, copyToClipboard, triggerHaptic } from '../../utils/formatters';
 import { OFFICIAL_PORTALS } from '../../data/legalData';
+import { Tramite } from '../../types/tramites';
 
-export const MisTramitesView: React.FC = () => {
+interface MisTramitesViewProps {
+  initialTramite?: Tramite;
+  onInitialTramiteConsumed?: () => void;
+}
+
+export const MisTramitesView: React.FC<MisTramitesViewProps> = ({
+  initialTramite,
+  onInitialTramiteConsumed
+}) => {
   const { expedientes, addExpediente, deleteExpediente, updateExpediente, setActiveTab } = useApp();
   const [showNewModal, setShowNewModal] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (initialTramite) {
+      setShowNewModal(true);
+      onInitialTramiteConsumed?.();
+    }
+  }, [initialTramite, onInitialTramiteConsumed]);
 
   const handleCopy = async (id: string, text: string) => {
     const ok = await copyToClipboard(text);

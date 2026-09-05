@@ -471,6 +471,9 @@ export const TRAMITES_LIST: Tramite[] = [
         question: '¿Qué pasa si me voy sin cancelar la residencia?',
         answer: 'Si permaneces fuera de Perú más de 183 días continuos, tu residencia caducará automáticamente, pero podrían generarse pendientes tributarios ante SUNAT si no diste de baja tu RUC.'
       }
+    ],
+    importantWarnings: [
+      'Confirma los requisitos y plazos vigentes directamente con Migraciones antes de viajar.'
     ]
   },
 

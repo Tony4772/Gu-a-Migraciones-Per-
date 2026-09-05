@@ -7,15 +7,16 @@ export const storage = {
       if (value !== null && value !== undefined) {
         return JSON.parse(value) as T;
       }
-    } catch {
-      try {
-        const localVal = localStorage.getItem(key);
-        if (localVal) {
-          return JSON.parse(localVal) as T;
-        }
-      } catch (e) {
-        console.error('Storage get error', e);
+    } catch (e) {
+      console.warn('Preferences get error', e);
+    }
+    try {
+      const localVal = localStorage.getItem(key);
+      if (localVal) {
+        return JSON.parse(localVal) as T;
       }
+    } catch (e) {
+      console.error('Storage get error', e);
     }
     return defaultValue;
   },
@@ -41,5 +42,9 @@ export const storage = {
     try {
       localStorage.removeItem(key);
     } catch {}
+  },
+
+  async clear(keys: string[]): Promise<void> {
+    await Promise.all(keys.map(key => this.remove(key)));
   }
 };

@@ -18,7 +18,7 @@ import { shareContent, triggerHaptic } from '../../utils/formatters';
 import { OFFICIAL_PORTALS } from '../../data/legalData';
 
 export const SettingsView: React.FC = () => {
-  const { darkMode, toggleDarkMode } = useApp();
+  const { darkMode, toggleDarkMode, clearUserData } = useApp();
   const [showPrivacyModal, setShowPrivacyModal] = useState(false);
   const [showClearConfirm, setShowClearConfirm] = useState(false);
   const [clearedFeedback, setClearedFeedback] = useState(false);
@@ -30,8 +30,8 @@ export const SettingsView: React.FC = () => {
     );
   };
 
-  const handleClearAllData = () => {
-    localStorage.clear();
+  const handleClearAllData = async () => {
+    await clearUserData();
     setClearedFeedback(true);
     setShowClearConfirm(false);
     setTimeout(() => {

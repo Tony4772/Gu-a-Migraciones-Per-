@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Modal } from '../common/Modal';
 import { TRAMITES_LIST } from '../../data/tramitesData';
 import { ExpedienteUsuario } from '../../types/sedes';
@@ -27,11 +27,42 @@ export const NewExpedienteModal: React.FC<NewExpedienteModalProps> = ({
   const [montoPagado, setMontoPagado] = useState<string>('');
   const [notas, setNotas] = useState('');
   const [recordatorioActivo, setRecordatorioActivo] = useState(true);
+  const [error, setError] = useState('');
 
   const selectedTramiteObj = TRAMITES_LIST.find(t => t.id === tramiteId) || TRAMITES_LIST[0];
 
+  useEffect(() => {
+    if (isOpen && initialTramite) {
+      setTramiteId(initialTramite.id);
+    }
+  }, [initialTramite, isOpen]);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const monto = montoPagado ? Number(montoPagado) : undefined;
+    const hasTrackingData = [
+      numeroExpediente,
+      codigoVerificacion,
+      fechaCita,
+      fechaVencimientoResidencia,
+      comprobantePagoNumero,
+      notas
+    ].some(value => value.trim().length > 0);
+
+    if (!hasTrackingData) {
+      setError('Ingresa al menos un dato de seguimiento, como expediente, código, fecha o nota.');
+      return;
+    }
+    if (monto !== undefined && (!Number.isFinite(monto) || monto < 0)) {
+      setError('El monto pagado debe ser un número válido mayor o igual a cero.');
+      return;
+    }
+    if (fechaCita && fechaVencimientoResidencia && fechaVencimientoResidencia < fechaCita) {
+      setError('La fecha de vencimiento no puede ser anterior a la fecha de cita.');
+      return;
+    }
+
+    setError('');
     onSave({
       tramiteId,
       tramiteTitulo: selectedTramiteObj.title,
@@ -41,7 +72,7 @@ export const NewExpedienteModal: React.FC<NewExpedienteModalProps> = ({
       fechaVencimientoResidencia: fechaVencimientoResidencia || undefined,
       estado,
       comprobantePagoNumero: comprobantePagoNumero.trim() || undefined,
-      montoPagado: montoPagado ? parseFloat(montoPagado) : undefined,
+      montoPagado: monto,
       notas,
       recordatorioActivo
     });
@@ -175,6 +206,18 @@ export const NewExpedienteModal: React.FC<NewExpedienteModalProps> = ({
             className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl resize-none"
           />
         </div>
+
+        <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-300">
+          <input
+            type="checkbox"
+            checked={recordatorioActivo}
+            onChange={e => setRecordatorioActivo(e.target.checked)}
+            className="h-4 w-4 rounded border-slate-300"
+          />
+          Recordarme la próxima fecha registrada
+        </label>
+
+        {error && <p className="text-xs font-semibold text-rose-600" role="alert">{error}</p>}
 
         {/* Submit */}
         <div className="pt-2 flex gap-2">

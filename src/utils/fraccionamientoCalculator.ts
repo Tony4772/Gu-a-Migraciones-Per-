@@ -30,7 +30,10 @@ export function simulateFraccionamiento(
   
   for (let i = 1; i <= cuotasValidas; i++) {
     const fechaVence = new Date(fechaHoy);
-    fechaVence.setMonth(fechaVence.getMonth() + i);
+    const targetMonth = fechaHoy.getMonth() + i;
+    fechaVence.setDate(1);
+    fechaVence.setMonth(targetMonth);
+    fechaVence.setDate(Math.min(fechaHoy.getDate(), new Date(fechaVence.getFullYear(), fechaVence.getMonth() + 1, 0).getDate()));
     
     // Interés simple sobre saldo deudor
     const interesMes = Math.round((saldoActual * tasaInteresMensual) * 100) / 100;
@@ -64,6 +67,7 @@ export function simulateFraccionamiento(
   }
   
   if (cuotaMensualEstimada < cuotaMinimaPermitida && saldoFinanciar > 0) {
+    cumple = false;
     mensajesValidacion.push(`Aviso: La cuota mensual estimada (S/ ${cuotaMensualEstimada.toFixed(2)}) es cercana al mínimo legal de 3% de la UIT (S/ ${cuotaMinimaPermitida.toFixed(2)}). Te sugerimos reducir el número de cuotas.`);
   }
   

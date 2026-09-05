@@ -15,6 +15,7 @@ android/build/
 android/captures/
 *.jks
 *.keystore
+keystore/keystore
 
 # Vercel & Environment
 .vercel

@@ -20,6 +20,7 @@ export const AppContent: React.FC = () => {
     selectedTramiteId,
     setSelectedTramiteId
   } = useApp();
+  const [newExpedienteTramite, setNewExpedienteTramite] = React.useState<Tramite | undefined>();
 
   const currentSelectedTramite = selectedTramiteId
     ? TRAMITES_LIST.find(t => t.id === selectedTramiteId)
@@ -41,11 +42,12 @@ export const AppContent: React.FC = () => {
 
       <main className="flex-1 max-w-4xl w-full mx-auto px-4 py-4 sm:py-6">
         {/* If a trámite detail is open */}
-        {currentSelectedTramite ? (
+        {currentSelectedTramite && activeTab === 'tramites' ? (
           <TramiteDetailView
             tramite={currentSelectedTramite}
             onBack={handleBackFromDetail}
             onOpenNewExpediente={() => {
+              setNewExpedienteTramite(currentSelectedTramite || undefined);
               setActiveTab('mis-tramites');
               setSelectedTramiteId(null);
             }}
@@ -56,7 +58,12 @@ export const AppContent: React.FC = () => {
             {activeTab === 'tramites' && <TramitesListView onSelectTramite={handleSelectTramite} />}
             {activeTab === 'simuladores' && <SimuladoresView />}
             {activeTab === 'sedes' && <SedesView />}
-            {activeTab === 'mis-tramites' && <MisTramitesView />}
+            {activeTab === 'mis-tramites' && (
+              <MisTramitesView
+                initialTramite={newExpedienteTramite}
+                onInitialTramiteConsumed={() => setNewExpedienteTramite(undefined)}
+              />
+            )}
             {activeTab === 'settings' && <SettingsView />}
           </>
         )}

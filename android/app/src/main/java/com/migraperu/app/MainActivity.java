@@ -1,4 +1,4 @@
-package com.migraperu.app;
+package com.ebyzom.guiamigraccionesperu;
 
 import com.getcapacitor.BridgeActivity;
 
