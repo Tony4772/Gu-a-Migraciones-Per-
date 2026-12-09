@@ -30,10 +30,10 @@ export const SolvenciaSimulator: React.FC = () => {
   const [saldoPromedioBancario, setSaldoPromedioBancario] = useState<number>(5000);
 
   // RUC Preventive Validator State (from UX Specification)
-  const [rucInput, setRucInput] = useState<string>('20100072751');
+  const [rucInput, setRucInput] = useState<string>('');
   const [rucEstado, setRucEstado] = useState<'ACTIVO' | 'SUSPENDIDO' | 'BAJA_OFICIO'>('ACTIVO');
   const [rucCondicion, setRucCondicion] = useState<'HABIDO' | 'NO_HABIDO' | 'NO_HALLADO'>('HABIDO');
-  const [hasSearchedRuc, setHasSearchedRuc] = useState<boolean>(true);
+  const [hasSearchedRuc, setHasSearchedRuc] = useState<boolean>(false);
 
   const evaluation = useMemo(() => {
     return evaluateSolvencia({
@@ -109,16 +109,21 @@ export const SolvenciaSimulator: React.FC = () => {
                 </span>
               )}
             </div>
-            <button
-              onClick={() => {
-                triggerHaptic();
-                setHasSearchedRuc(true);
-              }}
-              className="px-4 py-2.5 bg-migra-primary hover:bg-slate-800 text-white font-bold text-xs rounded-xl shadow-xs"
+            <a
+              href={OFFICIAL_PORTALS.SUNAT_CLAVE_SOL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setHasSearchedRuc(true)}
+              className="px-4 py-2.5 bg-migra-primary hover:bg-slate-800 text-white font-bold text-xs rounded-xl shadow-xs text-center"
             >
-              Verificar
-            </button>
+              Consultar en SUNAT
+            </a>
           </div>
+          {hasSearchedRuc && (
+            <p className="text-xs text-slate-500">
+              La app no consulta SUNAT. Anota abajo el estado y la condición que viste en la página oficial.
+            </p>
+          )}
           {validateRucFormat(rucInput) && (
             <p className="text-[11px] text-slate-500 font-medium">
               💼 Clasificación: <strong>{getRucTypeDescription(rucInput)}</strong>
@@ -130,7 +135,7 @@ export const SolvenciaSimulator: React.FC = () => {
         <div className="p-3.5 bg-slate-50 dark:bg-slate-900/60 rounded-2xl border border-slate-200/80 dark:border-slate-800 space-y-3">
           <div className="flex items-center justify-between text-xs">
             <span className="font-bold text-slate-700 dark:text-slate-300">
-              Verificar Condiciones Tributarias en SUNAT:
+              Anota lo que muestra la consulta oficial de SUNAT:
             </span>
           </div>
 
@@ -183,14 +188,14 @@ export const SolvenciaSimulator: React.FC = () => {
               <div className="space-y-1">
                 <h4 className="font-extrabold text-xs sm:text-sm">
                   {isRucApto
-                    ? '🎉 ¡Empleador Verificado y Apto para Trámites!'
+                    ? 'Según lo anotado, el RUC figura activo y habido'
                     : isRucRiesgoDomicilio
-                    ? '⚠️ Advertencia: Domicilio No Habido / No Hallado'
-                    : '🚫 No Apto: RUC Inactivo o de Baja en SUNAT'}
+                    ? 'Según lo anotado, el domicilio no está habido'
+                    : 'Según lo anotado, el RUC no está activo'}
                 </h4>
                 <p className="text-xs leading-relaxed opacity-90">
                   {isRucApto
-                    ? 'La empresa cumple con las condiciones exigidas por Migraciones. Su contrato laboral o de locación de servicios es admisible.'
+                    ? 'Esto no verifica el RUC. Contrasta el estado en la consulta pública de SUNAT antes de presentar el expediente.'
                     : isRucRiesgoDomicilio
                     ? 'La SUNAT no tiene ubicado el domicilio de tu empleador. Migraciones observará tu expediente. Solicita a la empresa que confirme su domicilio ante SUNAT antes de presentar el trámite.'
                     : 'Esta empresa no se encuentra operando regularmente ante SUNAT. Migraciones rechazará cualquier solicitud respaldada por esta entidad.'}
@@ -362,7 +367,7 @@ export const SolvenciaSimulator: React.FC = () => {
             )}
             <div>
               <h4 className="font-extrabold text-base leading-tight">
-                {evaluation.aprobado ? '¡Perfil Económico Apto!' : 'Requisitos Incompletos o en Riesgo'}
+                {evaluation.aprobado ? 'Referencia: por encima del umbral orientativo' : 'Referencia: faltan sustento o ingresos'}
               </h4>
               <p className="text-xs opacity-80">
                 Nivel de Riesgo Migratorio:{' '}

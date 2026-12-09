@@ -27,7 +27,7 @@ interface HomeViewProps {
 }
 
 export const HomeView: React.FC<HomeViewProps> = ({ onSelectTramite }) => {
-  const { setActiveTab, setActiveSimulatorTab, expedientes, checklists, setSearchQuery } = useApp();
+  const { setActiveTab, setActiveSimulatorTab, expedientes, checklists, setFocusTramitesSearch } = useApp();
 
   const handleQuickAction = (action: () => void) => {
     triggerHaptic();
@@ -53,16 +53,20 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSelectTramite }) => {
           </p>
 
           {/* Quick Search Shortcut */}
-          <div
-            onClick={() => handleQuickAction(() => setActiveTab('tramites'))}
-            className="mt-2 flex items-center gap-2 bg-white/10 hover:bg-white/15 p-2.5 rounded-2xl cursor-pointer border border-white/10 transition-colors"
+          <button
+            type="button"
+            onClick={() => handleQuickAction(() => {
+              setFocusTramitesSearch(true);
+              setActiveTab('tramites');
+            })}
+            className="mt-2 w-full flex items-center gap-2 bg-white/10 hover:bg-white/15 p-2.5 rounded-2xl cursor-pointer border border-white/10 transition-colors text-left"
           >
             <Search className="w-4 h-4 text-slate-300" />
             <span className="text-xs text-slate-300 font-medium">
               Buscar trámites, tasas o requisitos...
             </span>
             <ChevronRight className="w-4 h-4 text-slate-400 ml-auto" />
-          </div>
+          </button>
         </div>
 
         {/* Decorative background glow */}
@@ -87,7 +91,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSelectTramite }) => {
           <span className="font-extrabold text-xs text-slate-900 dark:text-white block leading-tight">
             Simulador de Multas
           </span>
-          <span className="text-[10px] text-slate-400 mt-0.5 block">Cuotas y 10% inicial</span>
+          <span className="text-xs text-slate-400 mt-0.5 block">Cuota inicial desde 5%</span>
         </button>
 
         <button
@@ -252,7 +256,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSelectTramite }) => {
             rel="noopener noreferrer"
             className="p-3 bg-slate-50 dark:bg-slate-900/60 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-800 font-semibold text-slate-800 dark:text-slate-200 flex items-center justify-between transition-colors"
           >
-            <span>Págalo.pe (Banco de la Nación)</span>
+            <span>Págalo.pe (Gob.pe / BN)</span>
             <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
           </a>
 
@@ -262,7 +266,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSelectTramite }) => {
             rel="noopener noreferrer"
             className="p-3 bg-slate-50 dark:bg-slate-900/60 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-800 font-semibold text-slate-800 dark:text-slate-200 flex items-center justify-between transition-colors"
           >
-            <span>Sistema de Citas en Línea</span>
+            <span>Citas Pasaporte en Línea</span>
             <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
           </a>
 

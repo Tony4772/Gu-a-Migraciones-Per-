@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Search, ChevronRight, CheckCircle2, CreditCard, Sparkles, Filter, BookmarkPlus } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { TRAMITES_LIST } from '../../data/tramitesData';
@@ -11,8 +11,15 @@ interface TramitesListViewProps {
 }
 
 export const TramitesListView: React.FC<TramitesListViewProps> = ({ onSelectTramite }) => {
-  const { checklists, searchQuery, setSearchQuery } = useApp();
+  const { checklists, searchQuery, setSearchQuery, focusTramitesSearch, setFocusTramitesSearch } = useApp();
   const [selectedCategory, setSelectedCategory] = useState<string>('todos');
+  const searchRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (!focusTramitesSearch) return;
+    searchRef.current?.focus();
+    setFocusTramitesSearch(false);
+  }, [focusTramitesSearch, setFocusTramitesSearch]);
 
   const categories: { id: string; label: string; count: number }[] = [
     { id: 'todos', label: 'Todos', count: TRAMITES_LIST.length },
@@ -41,7 +48,9 @@ export const TramitesListView: React.FC<TramitesListViewProps> = ({ onSelectTram
         <div className="relative">
           <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
+            ref={searchRef}
             type="text"
+            aria-label="Buscar trámites"
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
             placeholder="Buscar entre todos los trámites (ej: CPP, Prórroga, Pasaporte, CMM, RUC)..."
@@ -146,8 +155,12 @@ export const TramitesListView: React.FC<TramitesListViewProps> = ({ onSelectTram
                   {tramite.pagaloFee ? (
                     <div className="flex items-center gap-1 text-slate-700 dark:text-slate-300">
                       <CreditCard className="w-3.5 h-3.5 text-migra-secondary" />
-                      <span className="font-bold">{formatPEN(tramite.pagaloFee.amount)}</span>
-                      <span className="text-[10px] text-slate-400 font-mono">({tramite.pagaloFee.code})</span>
+                      <span className="font-bold">
+                        {tramite.pagaloFee.gratuito ? 'Gratuito' : formatPEN(tramite.pagaloFee.amount)}
+                      </span>
+                      {tramite.pagaloFee.code && (
+                        <span className="text-xs text-slate-400 font-mono">({tramite.pagaloFee.code})</span>
+                      )}
                     </div>
                   ) : (
                     <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-bold">

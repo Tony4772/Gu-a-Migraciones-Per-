@@ -5,7 +5,10 @@ export function evaluateSolvencia(params: SolvenciaEvaluationParams): SolvenciaE
   const documentosRequeridos: string[] = [];
   const recomendacionesPasos: string[] = [];
   
-  // Base legal mínima aproximada (Remuneración Mínima Vital S/ 1,025 o canasta para trabajador independiente S/ 1,500+)
+  observaciones.push(
+    'Orientación interna de la app. Estos montos no son un mínimo legal publicado por Migraciones y no equivalen a una aprobación del trámite.'
+  );
+
   let ingresoMinimoRequerido = 1400;
   
   if (params.calidadDeseada.includes('Familiar')) {

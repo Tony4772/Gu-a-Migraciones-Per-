@@ -4,7 +4,7 @@ import { UserChecklistState } from '../types/tramites';
 import { ExpedienteUsuario, AppNotification } from '../types/sedes';
 import { FraccionamientoSimulationResult } from '../types/fraccionamiento';
 import { triggerHaptic } from '../utils/formatters';
-import { notificationsService } from '../utils/notifications';
+import { notificationsService, reminderIdFor } from '../utils/notifications';
 
 export type NavTab = 'home' | 'tramites' | 'simuladores' | 'sedes' | 'mis-tramites' | 'settings';
 
@@ -17,6 +17,8 @@ interface AppContextType {
   setActiveSimulatorTab: (tab: 'fraccionamiento' | 'solvencia') => void;
   searchQuery: string;
   setSearchQuery: (q: string) => void;
+  focusTramitesSearch: boolean;
+  setFocusTramitesSearch: (value: boolean) => void;
   
   // Expedientes
   expedientes: ExpedienteUsuario[];
@@ -71,7 +73,7 @@ const DEFAULT_NOTIFICATIONS: AppNotification[] = [
   {
     id: 'notif-2',
     titulo: 'Simulador de Fraccionamiento Activo',
-    mensaje: 'Calcula tu cuota inicial (10% mínimo) y cronograma de hasta 36 cuotas directamente en la app.',
+    mensaje: 'Calcula la cuota inicial (5% mínimo) y un cronograma de hasta 36 cuotas, sin intereses.',
     fecha: new Date().toISOString(),
     tipo: 'alerta',
     leido: false
@@ -83,6 +85,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [selectedTramiteId, setSelectedTramiteId] = useState<string | null>(null);
   const [activeSimulatorTab, setActiveSimulatorTab] = useState<'fraccionamiento' | 'solvencia'>('fraccionamiento');
   const [searchQuery, setSearchQuery] = useState('');
+  const [focusTramitesSearch, setFocusTramitesSearch] = useState(false);
   
   const [expedientes, setExpedientes] = useState<ExpedienteUsuario[]>([]);
   const [checklists, setChecklists] = useState<Record<string, UserChecklistState>>({});
@@ -144,6 +147,29 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     storage.set(STORAGE_KEYS.DISCLAIMER, val);
   };
 
+  const scheduleExpedienteReminder = (exp: ExpedienteUsuario) => {
+    const notificationId = reminderIdFor(exp.id);
+    if (!exp.recordatorioActivo) {
+      void notificationsService.cancelReminder(notificationId);
+      return;
+    }
+    const reminderDate = [exp.fechaCita, exp.fechaVencimientoResidencia]
+      .filter((date): date is string => Boolean(date))
+      .map(date => new Date(`${date}T09:00:00`))
+      .filter(date => date.getTime() > Date.now())
+      .sort((a, b) => a.getTime() - b.getTime())[0];
+    if (!reminderDate) {
+      void notificationsService.cancelReminder(notificationId);
+      return;
+    }
+    void notificationsService.scheduleReminder(
+      notificationId,
+      `Recordatorio: ${exp.tramiteTitulo}`,
+      'Revisa la fecha registrada en Mi Carpeta.',
+      reminderDate
+    );
+  };
+
   // Expedientes handlers
   const addExpediente = (exp: Omit<ExpedienteUsuario, 'id' | 'fechaCreacion'>) => {
     const newExp: ExpedienteUsuario = {
@@ -154,31 +180,23 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const updated = [newExp, ...expedientes];
     setExpedientes(updated);
     storage.set(STORAGE_KEYS.EXPEDIENTES, updated);
-    if (exp.recordatorioActivo) {
-      const reminderDate = [exp.fechaCita, exp.fechaVencimientoResidencia]
-        .filter((date): date is string => Boolean(date))
-        .map(date => new Date(`${date}T09:00:00`))
-        .filter(date => date.getTime() > Date.now())
-        .sort((a, b) => a.getTime() - b.getTime())[0];
-      if (reminderDate) {
-        void notificationsService.scheduleReminder(
-          Math.abs(Date.now() % 2147483647),
-          `Recordatorio: ${exp.tramiteTitulo}`,
-          'Revisa la fecha registrada en Mi Carpeta.',
-          reminderDate
-        );
-      }
-    }
+    scheduleExpedienteReminder(newExp);
     triggerHaptic();
   };
 
   const updateExpediente = (id: string, updates: Partial<ExpedienteUsuario>) => {
-    const updated = expedientes.map(e => (e.id === id ? { ...e, ...updates } : e));
+    const updated = expedientes.map(e => {
+      if (e.id !== id) return e;
+      const next = { ...e, ...updates };
+      scheduleExpedienteReminder(next);
+      return next;
+    });
     setExpedientes(updated);
     storage.set(STORAGE_KEYS.EXPEDIENTES, updated);
   };
 
   const deleteExpediente = (id: string) => {
+    void notificationsService.cancelReminder(reminderIdFor(id));
     const updated = expedientes.filter(e => e.id !== id);
     setExpedientes(updated);
     storage.set(STORAGE_KEYS.EXPEDIENTES, updated);
@@ -186,6 +204,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const clearUserData = async () => {
+    await notificationsService.cancelAll();
     await storage.clear(Object.values(STORAGE_KEYS));
     setExpedientes([]);
     setChecklists({});
@@ -313,6 +332,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setActiveSimulatorTab,
         searchQuery,
         setSearchQuery,
+        focusTramitesSearch,
+        setFocusTramitesSearch,
         expedientes,
         addExpediente,
         updateExpediente,

@@ -4,4 +4,6 @@
     <string name="title_activity_main">Guía Migraciones Perú</string>
     <string name="package_name">com.ebyzom.guiamigraccionesperu</string>
     <string name="custom_url_scheme">com.ebyzom.guiamigraccionesperu</string>
+    <string name="admob_app_id">ca-app-pub-7470413991742442~7184814814</string>
+    <string name="admob_banner_unit_id">ca-app-pub-7470413991742442/7140934433</string>
 </resources>

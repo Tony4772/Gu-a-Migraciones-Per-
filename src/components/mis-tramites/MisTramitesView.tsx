@@ -31,14 +31,13 @@ export const MisTramitesView: React.FC<MisTramitesViewProps> = ({
 }) => {
   const { expedientes, addExpediente, deleteExpediente, updateExpediente, setActiveTab } = useApp();
   const [showNewModal, setShowNewModal] = useState(false);
+  const [editing, setEditing] = useState<ExpedienteUsuario | null>(null);
+  const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   useEffect(() => {
-    if (initialTramite) {
-      setShowNewModal(true);
-      onInitialTramiteConsumed?.();
-    }
-  }, [initialTramite, onInitialTramiteConsumed]);
+    if (initialTramite) setShowNewModal(true);
+  }, [initialTramite]);
 
   const handleCopy = async (id: string, text: string) => {
     const ok = await copyToClipboard(text);
@@ -62,6 +61,10 @@ export const MisTramitesView: React.FC<MisTramitesViewProps> = ({
         return <Badge variant="success">Aprobado / Emitido</Badge>;
       case 'finalizado':
         return <Badge variant="primary">Finalizado</Badge>;
+      default: {
+        const pending: never = estado;
+        return <Badge variant="secondary">{String(pending)}</Badge>;
+      }
     }
   };
 
@@ -143,13 +146,24 @@ export const MisTramitesView: React.FC<MisTramitesViewProps> = ({
                   </h3>
                 </div>
 
-                <button
-                  onClick={() => deleteExpediente(exp.id)}
-                  className="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors"
-                  aria-label="Eliminar expediente"
-                >
-                  <Trash2 className="w-4 h-4" />
-                </button>
+                <div className="flex items-center gap-1">
+                  <button
+                    onClick={() => {
+                      setEditing(exp);
+                      setShowNewModal(true);
+                    }}
+                    className="px-2 py-1.5 text-xs font-bold text-slate-500 hover:text-slate-800 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"
+                  >
+                    Editar
+                  </button>
+                  <button
+                    onClick={() => setPendingDeleteId(exp.id)}
+                    className="p-2 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors"
+                    aria-label="Eliminar expediente"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
 
               {/* Expediente and Code */}
@@ -234,6 +248,22 @@ export const MisTramitesView: React.FC<MisTramitesViewProps> = ({
               </div>
 
               {/* Action Buttons */}
+              <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300">
+                Estado
+                <select
+                  value={exp.estado}
+                  onChange={event => updateExpediente(exp.id, { estado: event.target.value as ExpedienteUsuario['estado'] })}
+                  className="mt-1 w-full px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl"
+                >
+                  <option value="en_preparacion">En preparación</option>
+                  <option value="ingresado_digital">En evaluación digital</option>
+                  <option value="cita_pendiente">Cita programada</option>
+                  <option value="observado">Observado</option>
+                  <option value="aprobado">Aprobado</option>
+                  <option value="finalizado">Finalizado</option>
+                </select>
+              </label>
+
               <div className="pt-2 border-t border-slate-100 dark:border-migra-darkBorder flex gap-2">
                 <a
                   href={OFFICIAL_PORTALS.CONSULTA_ESTADO_TRAMITE}
@@ -252,9 +282,39 @@ export const MisTramitesView: React.FC<MisTramitesViewProps> = ({
 
       <NewExpedienteModal
         isOpen={showNewModal}
-        onClose={() => setShowNewModal(false)}
-        onSave={addExpediente}
+        initialTramite={initialTramite}
+        editing={editing}
+        onClose={() => {
+          setShowNewModal(false);
+          setEditing(null);
+          onInitialTramiteConsumed?.();
+        }}
+        onSave={data => {
+          if (editing) updateExpediente(editing.id, data);
+          else addExpediente(data);
+        }}
       />
+
+      {pendingDeleteId && (
+        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-migra-darkCard rounded-3xl p-5 max-w-sm w-full space-y-3" role="dialog" aria-modal="true" aria-label="Confirmar borrado">
+            <h4 className="font-black text-slate-900 dark:text-white">¿Eliminar este expediente?</h4>
+            <p className="text-xs text-slate-500">Se borra solo de este teléfono, junto con su recordatorio.</p>
+            <div className="flex gap-2">
+              <button onClick={() => setPendingDeleteId(null)} className="flex-1 py-2.5 bg-slate-100 dark:bg-slate-800 font-bold text-xs rounded-xl">Cancelar</button>
+              <button
+                onClick={() => {
+                  deleteExpediente(pendingDeleteId);
+                  setPendingDeleteId(null);
+                }}
+                className="flex-1 py-2.5 bg-rose-600 text-white font-bold text-xs rounded-xl"
+              >
+                Eliminar
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

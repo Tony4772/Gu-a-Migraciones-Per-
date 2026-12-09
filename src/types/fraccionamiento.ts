@@ -7,7 +7,7 @@ export interface MultaCalculationParams {
 
 export interface FraccionamientoSimulationResult {
   totalMulta: number;
-  cuotaInicialMinima: number; // Minimum 10%
+  cuotaInicialMinima: number;
   cuotaInicialElegida: number;
   saldoFinanciar: number;
   numeroCuotas: number;

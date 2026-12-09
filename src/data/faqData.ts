@@ -16,7 +16,7 @@ export const FAQ_LIST: FAQItem[] = [
     id: 'faq-2',
     category: 'multas',
     question: '¿Puedo solicitar fraccionamiento de multas si aún no tengo resolución?',
-    answer: 'Sí, mediante la Agencia Digital de Migraciones puedes ingresar a "Mesa de Partes Virtual" o "Fraccionamiento de Deuda" para solicitar el acogimiento al beneficio de fraccionamiento pagando como mínimo el 10% de cuota inicial.'
+    answer: 'Sí. En la Agencia Digital puedes pedir el fraccionamiento de la multa. La cuota inicial mínima es el 5% de la deuda y cada cuota mensual no puede ser menor al 2% de la UIT. El plazo máximo es 36 meses y estas multas no generan intereses. No hay una tasa aparte con código 00677: ese código corresponde a una multa.'
   },
   {
     id: 'faq-3',
@@ -34,6 +34,6 @@ export const FAQ_LIST: FAQItem[] = [
     id: 'faq-5',
     category: 'viajes',
     question: '¿Puedo salir del Perú si mi trámite de residencia está en proceso?',
-    answer: 'Si tienes un trámite en evaluación y necesitas salir del Perú temporalmente, DEBES tramitar previamente el "Permiso Especial para Viajar" (TUPA Código 00675, S/ 21.50) con un plazo máximo de 30 días calendario para no perder tu expediente en trámite.'
+    answer: 'Si tienes un cambio de calidad o una prórroga en evaluación y necesitas salir, solicita antes el permiso especial de viaje en la Agencia Digital. Es gratuito, debes pedirlo con al menos 48 horas de anticipación y autoriza una salida de hasta 30 días. No pagues el código 00675: corresponde a la multa por exceso de permanencia.'
   }
 ];

@@ -34,7 +34,7 @@
 
 ¿Necesitas tramitar el pasaporte de tus hijos, solicitar la prórroga de tu residencia, calcular el fraccionamiento de una multa o ubicar la sede de Migraciones más cercana? 
 
-"Guía Migraciones Perú" es la herramienta de asistencia ciudadana diseñada para facilitarte el proceso paso a paso, con checklists oficiales actualizados (TUPA 2026), calculadoras automáticas y almacenamiento 100% privado en tu dispositivo.
+"Guía Migraciones Perú" es una herramienta informativa de asistencia ciudadana diseñada para facilitarte el proceso paso a paso, con checklists basados en el TUPA vigente, calculadoras referenciales y almacenamiento 100% privado en tu dispositivo.
 
 ━━━━━━━━━━━━━━━━━━━━
 🚀 PRINCIPALES FUNCIONALIDADES:
@@ -49,8 +49,8 @@
 
 💰 2. SIMULADOR DE FRACCIONAMIENTO DE MULTAS
 • Calcula en segundos el monto acumulado por exceso de permanencia (0.1% de la UIT por día).
-• Simula el pago de la cuota inicial legal (desde el 10% mínimo).
-• Obtén tu cronograma de 2 a 36 cuotas mensuales estimadas con amortización e interés legal.
+• Simula el pago de la cuota inicial legal (desde el 5% mínimo).
+• Obtén un cronograma referencial de 2 a 36 cuotas, sin intereses.
 • Guarda y comparte tu simulación en PDF o texto.
 
 📊 3. EVALUADOR DE SOLVENCIA ECONÓMICA & RUC (SUNAT)
@@ -67,24 +67,25 @@
 • Almacenamiento seguro en la memoria de tu teléfono (100% Offline y Privado).
 
 💳 6. CÓDIGOS DE PAGO PÁGALO.PE & BANCO DE LA NACIÓN
-• Consulta los códigos de tributo exactos (ej. 01810 para pasaporte, 00756 para prórroga) y copia el código con un solo toque.
+• Consulta códigos de Págalo.pe publicados en el TUPA (ej. 01810 para pasaporte, 07566 para prórroga) y confirma el monto antes de pagar.
 
 ━━━━━━━━━━━━━━━━━━━━
 🔒 PRIVACIDAD Y SEGURIDAD:
 ━━━━━━━━━━━━━━━━━━━━
 • No requiere crear cuenta ni registrar datos personales en servidores externos.
 • Toda la información se guarda exclusivamente en tu teléfono móvil.
-• Libre de anuncios invasivos.
+• Los expedientes se guardan en el teléfono. La app muestra un banner de anuncios.
 
 ━━━━━━━━━━━━━━━━━━━━
 ⚖️ DESCARGO DE RESPONSABILIDAD (DISCLAIMER):
 ━━━━━━━━━━━━━━━━━━━━
-Esta aplicación es una herramienta informativa y de asistencia ciudadana independiente desarrollada para orientar al público. NO representa, NO tiene vinculación oficial y NO reemplaza a la Superintendencia Nacional de Migraciones ni a ninguna entidad del Estado Peruano.
+Esta aplicación es una herramienta informativa y de asistencia ciudadana independiente desarrollada para orientar al público. NO representa, NO está afiliada ni tiene vinculación oficial con la Superintendencia Nacional de Migraciones ni con ninguna entidad del Estado Peruano, y tampoco reemplaza sus canales oficiales.
 
-Para realizar trámites oficiales y consultar el estado formal de sus solicitudes, diríjase a los portales oficiales:
-• Superintendencia Nacional de Migraciones: https://www.gob.pe/migraciones
+Fuentes oficiales de información gubernamental utilizadas en esta aplicación:
+• Portal Oficial de Migraciones (Gob.pe): https://www.gob.pe/migraciones
+• TUPA vigente de Migraciones (Gob.pe): https://www.gob.pe/institucion/migraciones/informes-publicaciones/2770424-texto-unico-de-procedimientos-administrativos-tupa
 • Agencia Digital de Migraciones: https://agenciavirtual.migraciones.gob.pe
-• Plataforma Págalo.pe: https://www.pagalo.pe
+• Guía Oficial de Pagos en Línea Págalo.pe (Banco de la Nación en Gob.pe): https://www.gob.pe/7815-pagar-online-tramites-y-servicios-del-estado-pagalo-pe
 ```
 
 ---

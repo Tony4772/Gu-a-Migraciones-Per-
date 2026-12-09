@@ -16,6 +16,7 @@ export const PagaloModal: React.FC<PagaloModalProps> = ({ isOpen, onClose, fee }
   if (!fee) return null;
 
   const handleCopyCode = async () => {
+    if (!fee.code) return;
     const success = await copyToClipboard(fee.code);
     if (success) {
       setCopied(true);
@@ -44,7 +45,7 @@ export const PagaloModal: React.FC<PagaloModalProps> = ({ isOpen, onClose, fee }
             rel="noopener noreferrer"
             className="flex-1 py-2.5 bg-migra-secondary hover:bg-rose-700 text-white font-semibold text-xs rounded-xl flex items-center justify-center gap-1.5 shadow-md shadow-rose-900/20 transition-colors"
           >
-            <span>Ir a Págalo.pe</span>
+            <span>{fee.gratuito ? 'Ir a la Agencia Digital' : 'Ir a Págalo.pe (Gob.pe)'}</span>
             <ExternalLink className="w-3.5 h-3.5" />
           </a>
         </div>
@@ -61,21 +62,23 @@ export const PagaloModal: React.FC<PagaloModalProps> = ({ isOpen, onClose, fee }
           <div className="flex items-center justify-between my-2">
             <div className="flex items-baseline gap-2">
               <span className="font-mono text-3xl font-extrabold tracking-wider text-migra-accent">
-                {fee.code}
+                {fee.gratuito ? 'Gratis' : fee.code}
               </span>
             </div>
-            <button
-              onClick={handleCopyCode}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-white/10 hover:bg-white/20 active:bg-white/30 rounded-xl text-xs font-semibold text-white transition-colors"
-            >
-              {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
-              <span>{copied ? 'Copiado' : 'Copiar Código'}</span>
-            </button>
+            {fee.code && (
+              <button
+                onClick={handleCopyCode}
+                className="flex items-center gap-1.5 px-3 py-1.5 bg-white/10 hover:bg-white/20 active:bg-white/30 rounded-xl text-xs font-semibold text-white transition-colors"
+              >
+                {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+                <span>{copied ? 'Copiado' : 'Copiar Código'}</span>
+              </button>
+            )}
           </div>
 
           <div className="pt-2 border-t border-white/10 flex items-center justify-between">
-            <span className="text-xs text-slate-300">Tasa Oficial TUPA:</span>
-            <span className="text-xl font-bold text-white">{formatPEN(fee.amount)}</span>
+            <span className="text-xs text-slate-300">Tasa publicada:</span>
+            <span className="text-xl font-bold text-white">{fee.gratuito ? 'Gratuito' : formatPEN(fee.amount)}</span>
           </div>
         </div>
 
@@ -85,12 +88,19 @@ export const PagaloModal: React.FC<PagaloModalProps> = ({ isOpen, onClose, fee }
             <CreditCard className="w-4 h-4 text-migra-secondary" />
             Pasos para pagar en línea:
           </h4>
+          {fee.nota && (
+            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">{fee.nota}</p>
+          )}
           <ol className="space-y-2 text-xs text-slate-700 dark:text-slate-300 list-decimal list-inside leading-relaxed bg-slate-50 dark:bg-slate-900/50 p-3.5 rounded-xl border border-slate-100 dark:border-slate-800">
+            {fee.gratuito ? (
+              <li>Este trámite no tiene tasa. Continúa en la Agencia Digital con el formulario correspondiente.</li>
+            ) : (
+              <li>
+                Entra a <strong>Págalo.pe</strong> y busca el código <span className="font-mono font-bold text-migra-secondary">{fee.code}</span>. Confirma que el concepto y el monto coincidan antes de pagar.
+              </li>
+            )}
             <li>
-              Entra a <strong>Págalo.pe</strong> (o usa la app oficial de Págalo.pe en tu celular).
-            </li>
-            <li>
-              En el buscador escribe el código <span className="font-mono font-bold text-migra-secondary">{fee.code}</span> o "MIGRACIONES".
+              En el buscador también puedes escribir "MIGRACIONES" y elegir el concepto exacto.
             </li>
             <li>
               Ingresa el <strong>número de documento</strong> del titular del trámite (para menores de edad, digita el <strong>DNI del menor</strong>).

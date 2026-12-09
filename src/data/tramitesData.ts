@@ -1,5 +1,5 @@
 import { Tramite } from '../types/tramites';
-import { PAGALO_CODES } from './legalData';
+import { PAGALO_CODES, OFFICIAL_PORTALS } from './legalData';
 
 export const TRAMITES_LIST: Tramite[] = [
   // ==========================================
@@ -32,8 +32,8 @@ export const TRAMITES_LIST: Tramite[] = [
       },
       {
         id: 'pr-2',
-        title: 'Constancia de Pago en Págalo.pe (Código 00756)',
-        description: 'Pago de S/ 25.60 con el número de Carné de Extranjería del titular.',
+        title: 'Constancia de Pago en Págalo.pe (Código 07566)',
+        description: 'Pago de S/ 20.20 con el número de Carné de Extranjería del titular.',
         mandatory: true
       },
       {
@@ -52,11 +52,11 @@ export const TRAMITES_LIST: Tramite[] = [
     steps: [
       {
         stepNumber: 1,
-        title: 'Pago del derecho de trámite (S/ 25.60)',
-        shortDesc: 'Paga con el código 00756 en Págalo.pe.',
-        fullInstruction: 'Accede a Págalo.pe, busca el código 00756 "Prórroga de Residencia" y efectúa el pago ingresando el número de tu Carné de Extranjería.',
+        title: 'Pago del derecho de trámite (S/ 20.20)',
+        shortDesc: 'Paga con el código 07566 en Págalo.pe.',
+        fullInstruction: 'Accede a Págalo.pe, busca el código 07566 "Prórroga de Residencia" y efectúa el pago ingresando el número de tu Carné de Extranjería. Confirma que el monto sea S/ 20.20.',
         platform: 'Págalo.pe',
-        directLink: 'https://pagalo.pe',
+        directLink: OFFICIAL_PORTALS.PAGALO_PE,
         tips: ['Verifica que el número de carné coincida exactamente.']
       },
       {
@@ -108,7 +108,7 @@ export const TRAMITES_LIST: Tramite[] = [
     estimatedDuration: 'Hasta 30 días hábiles',
     legalBase: 'D.S. N° 003-2023-IN y Resolución de Superintendencia N° 000109-2023-MIGRACIONES',
     overview: 'Procedimiento especial que permite a los titulares del Carné de Permiso Temporal de Permanencia (CPP) cambiar a la Calidad Migratoria Especial Residente para obtener el Carné de Extranjería Residente con vigencia renovable y acceso a pleno crédito bancario y empleo formal.',
-    pagaloFee: PAGALO_CODES.CAMBIO_CALIDAD,
+    pagaloFee: PAGALO_CODES.CAMBIO_ESPECIAL,
     importantWarnings: [
       'Debes tener una permanencia mínima de seis (6) meses continuos con Carné CPP vigente.',
       'No haber permanecido fuera del Perú por más de 183 días continuos o acumulados en un período de 365 días.',
@@ -123,7 +123,7 @@ export const TRAMITES_LIST: Tramite[] = [
       },
       {
         id: 'ce-2',
-        title: 'Constancia de Pago en Págalo.pe (Código 00757 - S/ 161.40)',
+        title: 'Constancia de Pago en Págalo.pe (Código 07568 - S/ 40.60)',
         description: 'Pago por derecho de trámite de Cambio de Calidad Migratoria.',
         mandatory: true
       },
@@ -143,11 +143,11 @@ export const TRAMITES_LIST: Tramite[] = [
     steps: [
       {
         stepNumber: 1,
-        title: 'Pago de la tasa de trámite (S/ 161.40)',
-        shortDesc: 'Código 00757 en Págalo.pe.',
-        fullInstruction: 'Paga en Págalo.pe o Banco de la Nación con el código 00757 ingresando el número de tu CPP.',
+        title: 'Pago de la tasa de trámite (S/ 40.60)',
+        shortDesc: 'Código 07568 en Págalo.pe, concepto especial residente.',
+        fullInstruction: 'Paga en Págalo.pe o Banco de la Nación con el código 07568, eligiendo cambio a especial residente, e ingresa el número de tu CPP. Confirma que el monto sea S/ 40.60.',
         platform: 'Págalo.pe',
-        directLink: 'https://pagalo.pe',
+        directLink: OFFICIAL_PORTALS.PAGALO_PE,
         tips: ['Guarda el comprobante de pago digital.']
       },
       {
@@ -204,7 +204,7 @@ export const TRAMITES_LIST: Tramite[] = [
     requirements: [
       {
         id: 'ct-1',
-        title: 'Pago de la tasa de trámite (Código 00757 - S/ 161.40)',
+        title: 'Pago de la tasa de trámite (Código 07568 - S/ 161.40)',
         description: 'Voucher de Págalo.pe con el documento del solicitante.',
         mandatory: true
       },
@@ -232,18 +232,18 @@ export const TRAMITES_LIST: Tramite[] = [
         stepNumber: 1,
         title: 'Trámite de Ficha INTERPOL',
         shortDesc: 'Paga la tasa policial (Cód. 08141) y agenda cita en INTERPOL.',
-        fullInstruction: 'Paga en Banco de la Nación la tasa de Ficha de Canje Internacional, ingresa a servicios.pnp.gob.pe y reserva cita presencial.',
+        fullInstruction: 'Paga en Banco de la Nación o Págalo.pe la tasa de Ficha de Canje Internacional (Cód. 08141), revisa la guía oficial en gob.pe y reserva cita presencial en INTERPOL PNP.',
         platform: 'INTERPOL',
-        directLink: 'https://servicios.pnp.gob.pe:8443/citas_interpol/',
+        directLink: OFFICIAL_PORTALS.INTERPOL_CITAS,
         tips: ['Lleva pasaporte original, copia de cédula y 2 fotos pasaporte.']
       },
       {
         stepNumber: 2,
         title: 'Pago del derecho de trámite en Págalo.pe (S/ 161.40)',
-        shortDesc: 'Código 00757.',
+        shortDesc: 'Código 07568.',
         fullInstruction: 'Efectúa el pago con tu documento en Págalo.pe.',
         platform: 'Págalo.pe',
-        directLink: 'https://pagalo.pe',
+        directLink: OFFICIAL_PORTALS.PAGALO_PE,
         tips: ['Conserva el comprobante digital en PDF.']
       },
       {
@@ -292,7 +292,7 @@ export const TRAMITES_LIST: Tramite[] = [
     requirements: [
       {
         id: 'cf-1',
-        title: 'Pago por derecho de trámite (Código 00757 - S/ 161.40)',
+        title: 'Pago por derecho de trámite (Código 07568 - S/ 161.40)',
         description: 'Voucher de Págalo.pe con el documento del solicitante.',
         mandatory: true
       },
@@ -327,10 +327,10 @@ export const TRAMITES_LIST: Tramite[] = [
       {
         stepNumber: 2,
         title: 'Ficha INTERPOL y Pago en Págalo.pe',
-        shortDesc: 'Gestiona la cita policial y paga el código 00757 (S/ 161.40).',
+        shortDesc: 'Gestiona la cita policial y paga el código 07568 (S/ 161.40).',
         fullInstruction: 'Completa la cita en INTERPOL y efectúa el pago de la tasa en Págalo.pe.',
         platform: 'Págalo.pe',
-        directLink: 'https://pagalo.pe',
+        directLink: OFFICIAL_PORTALS.PAGALO_PE,
         tips: ['Guarda los archivos en formato PDF.']
       },
       {
@@ -361,25 +361,26 @@ export const TRAMITES_LIST: Tramite[] = [
   {
     id: 'permiso-trabajar-firmar',
     slug: 'permiso-especial-trabajar-firmar-contratos',
-    title: 'Permiso Especial para Trabajar o Firmar Contratos',
-    shortTitle: 'Permiso Trabajar / Firmar',
+    title: 'Permiso Especial para Firmar Documentos',
+    shortTitle: 'Permiso para Firmar',
     category: 'residencia',
-    badge: '100% Online Inmediato',
+    badge: 'Gratuito',
     iconName: 'FileSignature',
     targetAudience: 'Extranjeros',
-    estimatedDuration: 'Emisión digital en 24 a 48 horas',
-    legalBase: 'D.L. N° 1350 y TUPA Migraciones',
-    overview: 'Habilita legalmente a los extranjeros en situación de turista o con trámite de residencia en curso para suscribir contratos de trabajo, contratos civiles, minutas notariales y realizar actividades laborales remuneradas de forma temporal.',
+    estimatedDuration: 'Hasta 5 días hábiles',
+    legalBase: 'TUPA Migraciones — Permiso especial para suscribir documentos',
+    overview: 'Autoriza a la persona extranjera con calidad temporal (por ejemplo turista o estudiante) a firmar documentos comerciales, financieros, privados o públicos. No autoriza trabajar ni realizar actividades que generen renta.',
     pagaloFee: PAGALO_CODES.PERMISO_TRABAJAR_FIRMAR,
     importantWarnings: [
-      'Tiene una vigencia de 30 días calendario renovables.',
-      'Es indispensable para que un Notario Público o el Ministerio de Trabajo admitan la firma de tu contrato si aún no tienes Carné de Extranjería.'
+      'Este permiso no autoriza actividades generadoras de renta como dependiente o independiente.',
+      'El TUPA lo califica como gratuito. No pagues un código de multa creyendo que es la tasa de este permiso.',
+      'Plazo de atención publicado: hasta 5 días hábiles.'
     ],
     requirements: [
       {
         id: 'pt-1',
-        title: 'Pago por derecho de trámite (Código 00753 - S/ 16.00)',
-        description: 'Voucher de Págalo.pe con el número de documento de ingreso (Pasaporte o TAM).',
+        title: 'Formulario de autorizaciones y permisos',
+        description: 'El trámite es gratuito. No hay tasa que pagar en Págalo.pe.',
         mandatory: true
       },
       {
@@ -392,11 +393,11 @@ export const TRAMITES_LIST: Tramite[] = [
     steps: [
       {
         stepNumber: 1,
-        title: 'Pago en Págalo.pe (S/ 16.00)',
-        shortDesc: 'Código 00753 "Permiso Especial para Firmar Contratos".',
-        fullInstruction: 'Ingresa a Págalo.pe, paga la tasa con tu número de pasaporte.',
-        platform: 'Págalo.pe',
-        directLink: 'https://pagalo.pe',
+        title: 'Solicitud gratuita en la Agencia Digital',
+        shortDesc: 'Permiso para firmar contratos, sin pago de tasa.',
+        fullInstruction: 'Entra a la Agencia Digital, elige Permiso para firmar contratos, completa el formulario y adjunta el PDF. No existe un código de pago para este permiso.',
+        platform: 'Agencia Digital',
+        directLink: 'https://agenciavirtual.migraciones.gob.pe/agencia-virtual/inicio',
         tips: ['El pago se valida al instante en la plataforma.']
       },
       {
@@ -514,7 +515,7 @@ export const TRAMITES_LIST: Tramite[] = [
       {
         id: 'pmy-3',
         title: 'Constancia de Cita Electrónica',
-        description: 'Descargada de citasenlinea.migraciones.gob.pe.',
+        description: 'Descargada de citaspasaporte.migraciones.gob.pe.',
         mandatory: true
       },
       {
@@ -531,16 +532,16 @@ export const TRAMITES_LIST: Tramite[] = [
         shortDesc: 'Paga con el código 01810 en Págalo.pe.',
         fullInstruction: 'Accede a Págalo.pe, selecciona "MIGRACIONES" -> Código 01810 e ingresa tu DNI.',
         platform: 'Págalo.pe',
-        directLink: 'https://pagalo.pe',
+        directLink: OFFICIAL_PORTALS.PAGALO_PE,
         tips: ['Puedes pagar con tarjeta de crédito, débito o Yape.']
       },
       {
         stepNumber: 2,
         title: 'Reserva de Cita en Línea',
         shortDesc: 'Cupos habilitados diariamente a las 8:00 AM y 2:00 PM.',
-        fullInstruction: 'Ingresa a citasenlinea.migraciones.gob.pe, digita tu DNI y los datos del voucher de pago.',
+        fullInstruction: 'Ingresa a citaspasaporte.migraciones.gob.pe, digita tu DNI y los datos del voucher de pago.',
         platform: 'Agencia Digital',
-        directLink: 'https://citasenlinea.migraciones.gob.pe/',
+        directLink: OFFICIAL_PORTALS.CITAS_EN_LINEA,
         tips: ['Sé puntual a las 8:00 AM o 2:00 PM para encontrar cupos en Breña o sedes MAC.']
       },
       {
@@ -613,7 +614,7 @@ export const TRAMITES_LIST: Tramite[] = [
       {
         id: 'pm-5',
         title: 'Constancia de Cita Electrónica Impresa',
-        description: 'Generada en citasenlinea.migraciones.gob.pe.',
+        description: 'Generada en citaspasaporte.migraciones.gob.pe.',
         mandatory: true
       },
       {
@@ -630,7 +631,7 @@ export const TRAMITES_LIST: Tramite[] = [
         shortDesc: 'Paga con el DNI del menor en Págalo.pe.',
         fullInstruction: 'Busca el código 01810 en Págalo.pe e ingresa el DNI del menor.',
         platform: 'Págalo.pe',
-        directLink: 'https://pagalo.pe',
+        directLink: OFFICIAL_PORTALS.PAGALO_PE,
         tips: ['Verifica que el número sea del niño/a.']
       },
       {
@@ -639,7 +640,7 @@ export const TRAMITES_LIST: Tramite[] = [
         shortDesc: 'Selecciona sede y horario.',
         fullInstruction: 'Ingresa al sistema de citas de Migraciones con los datos del menor.',
         platform: 'Agencia Digital',
-        directLink: 'https://citasenlinea.migraciones.gob.pe/',
+        directLink: OFFICIAL_PORTALS.CITAS_EN_LINEA,
         tips: ['Las citas se abren a las 8am y 2pm.']
       },
       {
@@ -703,7 +704,7 @@ export const TRAMITES_LIST: Tramite[] = [
         shortDesc: 'Código 01810 en Págalo.pe.',
         fullInstruction: 'Paga en Págalo.pe con tu número de DNI.',
         platform: 'Págalo.pe',
-        directLink: 'https://pagalo.pe',
+        directLink: OFFICIAL_PORTALS.PAGALO_PE,
         tips: ['Puedes pagar desde tu celular mientras te diriges al aeropuerto o a Breña.']
       },
       {
@@ -726,7 +727,7 @@ export const TRAMITES_LIST: Tramite[] = [
     faqs: [
       {
         question: '¿Puedo sacar pasaporte de urgencia a las 2 AM en el aeropuerto?',
-        answer: 'Sí. La oficina de Migraciones del Aeropuerto Jorge Chávez atiende las 24 horas del día, los 365 días del año para vuelos que salen dentro de las siguientes 8 horas.'
+        answer: 'Sí. La oficina de Migraciones del Aeropuerto Jorge Chávez atiende las 24 horas. Para pasaporte de urgencia presenta el boleto internacional confirmado con salida dentro de las 48 horas.'
       }
     ]
   },
@@ -836,7 +837,7 @@ export const TRAMITES_LIST: Tramite[] = [
         shortDesc: 'Ingresa con tu número de expediente a la Agencia Digital.',
         fullInstruction: 'Accede a la Agencia Digital -> Citas en Línea -> Registro Biométrico.',
         platform: 'Agencia Digital',
-        directLink: 'https://citasenlinea.migraciones.gob.pe/',
+        directLink: OFFICIAL_PORTALS.AGENCIA_DIGITAL,
         tips: ['Guarda el PDF con el código de barras y QR.']
       },
       {
@@ -883,7 +884,7 @@ export const TRAMITES_LIST: Tramite[] = [
     requirements: [
       {
         id: 'dc-1',
-        title: 'Pago de la tasa de duplicado (Código 00673 - S/ 49.90)',
+        title: 'Pago de la tasa de duplicado (Código 07561 - S/ 20.20)',
         description: 'Pagado en Págalo.pe con el número de carné.',
         mandatory: true
       },
@@ -911,11 +912,11 @@ export const TRAMITES_LIST: Tramite[] = [
       },
       {
         stepNumber: 2,
-        title: 'Pago en Págalo.pe (S/ 49.90)',
-        shortDesc: 'Código 00673 "Duplicado de Carné de Extranjería / CPP".',
+        title: 'Pago en Págalo.pe (S/ 20.20)',
+        shortDesc: 'Código 07561, concepto duplicado de carné.',
         fullInstruction: 'Paga la tasa con tu número de documento.',
         platform: 'Págalo.pe',
-        directLink: 'https://pagalo.pe',
+        directLink: OFFICIAL_PORTALS.PAGALO_PE,
         tips: ['Guarda el comprobante de pago.']
       },
       {
@@ -955,7 +956,7 @@ export const TRAMITES_LIST: Tramite[] = [
     requirements: [
       {
         id: 'md-1',
-        title: 'Pago por modificación de datos (Código 00754 - S/ 20.20)',
+        title: 'Pago por modificación de datos (Código 07561 - S/ 20.20)',
         description: 'Voucher de Págalo.pe con el número de Carné de Extranjería.',
         mandatory: true
       },
@@ -970,10 +971,10 @@ export const TRAMITES_LIST: Tramite[] = [
       {
         stepNumber: 1,
         title: 'Pago de la tasa en Págalo.pe (S/ 20.20)',
-        shortDesc: 'Código 00754.',
+        shortDesc: 'Código 07561. Con emisión de documento son S/ 20.20; sin emisión, S/ 5.00.',
         fullInstruction: 'Paga con el número de tu carné en Págalo.pe.',
         platform: 'Págalo.pe',
-        directLink: 'https://pagalo.pe',
+        directLink: OFFICIAL_PORTALS.PAGALO_PE,
         tips: ['Verifica el monto exacto.']
       },
       {
@@ -1006,11 +1007,12 @@ export const TRAMITES_LIST: Tramite[] = [
     badge: 'Máximo 30 Días',
     iconName: 'PlaneTakeoff',
     targetAudience: 'Extranjeros',
-    estimatedDuration: 'Emisión digital en 24 a 48 horas',
-    legalBase: 'Artículo 61 del Reglamento del D.L. N° 1350',
-    overview: 'Autorización temporal obligatoria para extranjeros que tienen una solicitud de Cambio de Calidad Migratoria, Prórroga o Residencia en evaluación y necesitan salir del Perú sin que su expediente sea cancelado por abandono.',
+    estimatedDuration: 'Hasta 7 días hábiles',
+    legalBase: 'TUPA Migraciones — Autorización de estadía fuera del país por trámite en curso',
+    overview: 'Autorización gratuita para quien tiene un cambio de calidad o una prórroga en evaluación y necesita salir del Perú. Se otorga por 30 días calendario desde la fecha de salida que indiques y solo sirve para una salida.',
     pagaloFee: PAGALO_CODES.PERMISO_VIAJAR,
     importantWarnings: [
+      'Solicítalo al menos 48 horas antes del viaje. La atención publicada es de hasta 7 días hábiles.',
       'El plazo máximo autorizado para estar fuera del país es de 30 DÍAS CALENDARIO improrrogables.',
       'Si sales del Perú SIN este permiso, tu trámite migratorio caerá en ABANDONO y será denegado automáticamente.',
       'Si permaneces en el exterior más de los 30 días autorizados, perderás el trámite en curso.'
@@ -1018,8 +1020,8 @@ export const TRAMITES_LIST: Tramite[] = [
     requirements: [
       {
         id: 'pv-1',
-        title: 'Pago por derecho de trámite (Código 00675 - S/ 21.50)',
-        description: 'Pagado en Págalo.pe con el documento del solicitante.',
+        title: 'Formulario de autorización y permisos',
+        description: 'El permiso de viaje con trámite en curso es gratuito. No uses el código 00675: ese código corresponde a una multa.',
         mandatory: true
       },
       {
@@ -1038,12 +1040,12 @@ export const TRAMITES_LIST: Tramite[] = [
     steps: [
       {
         stepNumber: 1,
-        title: 'Pago en Págalo.pe (S/ 21.50)',
-        shortDesc: 'Código 00675 "Permiso Especial para Viajar".',
-        fullInstruction: 'Paga la tasa indicando tu número de documento de identidad.',
-        platform: 'Págalo.pe',
-        directLink: 'https://pagalo.pe',
-        tips: ['Realiza este trámite con al menos 3 a 5 días de anticipación a tu vuelo.']
+        title: 'Solicitud gratuita en la Agencia Digital',
+        shortDesc: 'Sección Permisos: permiso especial de viaje.',
+        fullInstruction: 'Entra a la Agencia Digital, abre Permisos y elige el permiso especial de viaje. Completa la fecha de salida. No hay tasa que pagar.',
+        platform: 'Agencia Digital',
+        directLink: 'https://agenciavirtual.migraciones.gob.pe/agencia-virtual/inicio',
+        tips: ['Inícialo con al menos 48 horas de anticipación. La atención puede tomar hasta 7 días hábiles.']
       },
       {
         stepNumber: 2,
@@ -1090,8 +1092,8 @@ export const TRAMITES_LIST: Tramite[] = [
     requirements: [
       {
         id: 'cmm-1',
-        title: 'Pago por derecho de trámite (Código 00676 - S/ 18.90)',
-        description: 'Voucher de Págalo.pe con el DNI, Carné de Extranjería o Pasaporte.',
+        title: 'Pago por derecho de trámite (Código 07561 - S/ 15.10)',
+        description: 'Voucher de Págalo.pe. Elige el concepto Certificado de movimiento migratorio, no otro servicio del mismo código.',
         mandatory: true
       },
       {
@@ -1104,11 +1106,11 @@ export const TRAMITES_LIST: Tramite[] = [
     steps: [
       {
         stepNumber: 1,
-        title: 'Pago de la tasa en Págalo.pe (S/ 18.90)',
-        shortDesc: 'Código 00676.',
-        fullInstruction: 'Paga con el documento del solicitante.',
+        title: 'Pago de la tasa en Págalo.pe (S/ 15.10)',
+        shortDesc: 'Código 07561, concepto certificado de movimiento migratorio.',
+        fullInstruction: 'Paga S/ 15.10 con el código 07561 y el documento del solicitante. El certificado tiene vigencia de 3 meses.',
         platform: 'Págalo.pe',
-        directLink: 'https://pagalo.pe',
+        directLink: OFFICIAL_PORTALS.PAGALO_PE,
         tips: ['El comprobante se valida automáticamente en segundos.']
       },
       {
@@ -1124,7 +1126,7 @@ export const TRAMITES_LIST: Tramite[] = [
     faqs: [
       {
         question: '¿Qué vigencia tiene el Certificado de Movimiento Migratorio?',
-        answer: 'El certificado no tiene fecha de caducidad estricta, pero las entidades receptoras suelen exigir una antigüedad no mayor a 30 o 90 días.'
+        answer: 'La ficha oficial indica una vigencia de 3 meses. Algunas entidades piden además que tenga pocos días de emitido.'
       }
     ]
   },
@@ -1161,11 +1163,11 @@ export const TRAMITES_LIST: Tramite[] = [
     steps: [
       {
         stepNumber: 1,
-        title: 'Ingreso al portal de Consulta TAM Virtual',
-        shortDesc: 'Accede a cel.migraciones.gob.pe/ConsultaTAMVirtual.',
-        fullInstruction: 'Ingresa tus datos personales, nacionalidad y tipo de documento.',
+        title: 'Consulta oficial de TAM Virtual',
+        shortDesc: 'Revisa las instrucciones y accede al servicio oficial en gob.pe.',
+        fullInstruction: 'Ingresa desde la ficha oficial de gob.pe al sistema de Consulta TAM Virtual e introduce tus datos personales, nacionalidad y tipo de documento.',
         platform: 'Agencia Digital',
-        directLink: 'https://cel.migraciones.gob.pe/ConsultaTAMVirtual/',
+        directLink: OFFICIAL_PORTALS.TAM_VIRTUAL,
         tips: ['El servicio es completamente gratuito.']
       },
       {
@@ -1209,7 +1211,7 @@ export const TRAMITES_LIST: Tramite[] = [
     requirements: [
       {
         id: 'nm-1',
-        title: 'Pago por derecho de trámite (Código 00759 - S/ 113.80)',
+        title: 'Pago por derecho de trámite (Código 07564 - S/ 204.40)',
         description: 'Pagado en Págalo.pe con el Carné de Extranjería.',
         mandatory: true
       },
@@ -1249,11 +1251,11 @@ export const TRAMITES_LIST: Tramite[] = [
       },
       {
         stepNumber: 2,
-        title: 'Pago de la tasa oficial (S/ 113.80)',
-        shortDesc: 'Código 00759 en Págalo.pe.',
+        title: 'Pago de la tasa oficial (S/ 204.40)',
+        shortDesc: 'Código 07564, concepto nacionalización por matrimonio, S/ 204.40.',
         fullInstruction: 'Paga con el número de tu Carné de Extranjería.',
         platform: 'Págalo.pe',
-        directLink: 'https://pagalo.pe',
+        directLink: OFFICIAL_PORTALS.PAGALO_PE,
         tips: ['Guarda el comprobante de pago.']
       },
       {
@@ -1302,7 +1304,7 @@ export const TRAMITES_LIST: Tramite[] = [
     requirements: [
       {
         id: 'nn-1',
-        title: 'Pago por derecho de trámite (Código 00760 - S/ 367.90)',
+        title: 'Pago por derecho de trámite (Código 07564 - S/ 301.50)',
         description: 'Voucher de Págalo.pe con el número de Carné de Extranjería.',
         mandatory: true
       },
@@ -1330,11 +1332,11 @@ export const TRAMITES_LIST: Tramite[] = [
       },
       {
         stepNumber: 2,
-        title: 'Pago de la tasa oficial (S/ 367.90)',
-        shortDesc: 'Código 00760 en Págalo.pe.',
+        title: 'Pago de la tasa oficial (S/ 301.50)',
+        shortDesc: 'Código 07564, concepto naturalización, S/ 301.50.',
         fullInstruction: 'Paga con el número de tu carné.',
         platform: 'Págalo.pe',
-        directLink: 'https://pagalo.pe',
+        directLink: OFFICIAL_PORTALS.PAGALO_PE,
         tips: ['Conserva el comprobante digital.']
       },
       {

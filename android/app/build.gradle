@@ -1,19 +1,19 @@
 apply plugin: 'com.android.application'
 
-def releaseStoreFile = project.findProperty('RELEASE_STORE_FILE') ?: System.getenv('RELEASE_STORE_FILE') ?: '../keystore/keystore'
+def releaseStoreFile = project.findProperty('RELEASE_STORE_FILE') ?: System.getenv('RELEASE_STORE_FILE') ?: "${project.rootDir}/../keystore/keystore"
 def releaseStorePassword = project.findProperty('RELEASE_STORE_PASSWORD') ?: System.getenv('RELEASE_STORE_PASSWORD')
 def releaseKeyAlias = project.findProperty('RELEASE_KEY_ALIAS') ?: System.getenv('RELEASE_KEY_ALIAS') ?: 'migraciones-key'
 def releaseKeyPassword = project.findProperty('RELEASE_KEY_PASSWORD') ?: System.getenv('RELEASE_KEY_PASSWORD')
 
 android {
-    namespace "com.ebyzom.guiamigraccionesperu"
+    namespace "com.ebyzom.guiamigracionesperu"
     compileSdkVersion rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.ebyzom.guiamigraccionesperu"
+        applicationId 'com.ebyzom.guiamigraccionesperu'
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode rootProject.ext.versionCode
-        versionName rootProject.ext.versionName
+        versionCode 9
+        versionName '1.9'
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -35,6 +35,7 @@ android {
         targetCompatibility JavaVersion.VERSION_17
     }
 }
+
 
 if (releaseStoreFile && releaseStorePassword && releaseKeyAlias && releaseKeyPassword) {
     android.signingConfigs.create('release') {
@@ -61,6 +62,17 @@ dependencies {
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
     implementation project(':capacitor-cordova-android-plugins')
+    implementation 'com.google.android.gms:play-services-ads:23.6.0'
+}
+
+// Workaround for AGP bug: 'other' has different root on Windows
+tasks.configureEach { task ->
+    if (task.name.startsWith("produce") && task.name.endsWith("BundleIdeListingFile")) {
+        task.enabled = false
+    }
+    if (task.name.startsWith("create") && task.name.endsWith("BundleListingFileRedirect")) {
+        task.enabled = false
+    }
 }
 
 apply from: 'capacitor.build.gradle'

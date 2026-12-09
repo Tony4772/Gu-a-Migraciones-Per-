@@ -1,5 +1,7 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import { App as CapApp } from '@capacitor/app';
 import { useApp } from './context/AppContext';
+import { closeTopModal } from './components/common/Modal';
 import { Header } from './components/layout/Header';
 import { DisclaimerBanner } from './components/layout/DisclaimerBanner';
 import { BottomNav } from './components/layout/BottomNav';
@@ -34,6 +36,24 @@ export const AppContent: React.FC = () => {
   const handleBackFromDetail = () => {
     setSelectedTramiteId(null);
   };
+
+  useEffect(() => {
+    const listener = CapApp.addListener('backButton', () => {
+      if (closeTopModal()) return;
+      if (selectedTramiteId) {
+        setSelectedTramiteId(null);
+        return;
+      }
+      if (activeTab !== 'home') {
+        setActiveTab('home');
+        return;
+      }
+      void CapApp.exitApp();
+    });
+    return () => {
+      void listener.then(handle => handle.remove());
+    };
+  }, [activeTab, selectedTramiteId, setActiveTab, setSelectedTramiteId]);
 
   return (
     <div className="min-h-screen bg-migra-surface dark:bg-migra-darkBg text-slate-900 dark:text-slate-100 flex flex-col font-sans transition-colors duration-200">

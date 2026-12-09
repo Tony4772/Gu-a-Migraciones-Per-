@@ -13,6 +13,7 @@ import {
   Heart
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import { APP_INFO } from '../../data/appInfo';
 import { PrivacyPolicyModal } from './PrivacyPolicyModal';
 import { shareContent, triggerHaptic } from '../../utils/formatters';
 import { OFFICIAL_PORTALS } from '../../data/legalData';
@@ -50,7 +51,7 @@ export const SettingsView: React.FC = () => {
           Guía Migraciones Perú
         </h3>
         <p className="text-xs text-slate-500 dark:text-slate-400">
-          Versión 1.0.0 (Build 1) • Producción Play Store
+          Versión {APP_INFO.versionName} (Build {APP_INFO.versionCode})
         </p>
         <span className="inline-block px-3 py-1 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[11px] font-bold rounded-full">
           Base de Datos TUPA 2026 Actualizada
@@ -212,7 +213,7 @@ export const SettingsView: React.FC = () => {
           Creador y titular de la aplicación Guía Migraciones Perú.
         </p>
         <p className="text-[10px] text-slate-400">
-          ID de Paquete: <code>com.migraperu.app</code> • Hecho con ❤️ en Perú
+          ID de paquete: <code>{APP_INFO.packageId}</code>
         </p>
       </div>
 

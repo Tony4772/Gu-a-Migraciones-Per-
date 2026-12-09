@@ -12,18 +12,20 @@ import {
   ExternalLink,
   ChevronDown
 } from 'lucide-react';
-import { UIT_VALUES, CURRENT_UIT_YEAR, TASA_INTERES_LEGAL_MENSUAL, OFFICIAL_PORTALS } from '../../data/legalData';
+import { UIT_VALUES, CURRENT_UIT_YEAR, MULTA_TIPOS, FRACCIONAMIENTO_RULES, OFFICIAL_PORTALS } from '../../data/legalData';
+import { MultaCalculationParams } from '../../types/fraccionamiento';
 import { calculateMulta, simulateFraccionamiento } from '../../utils/fraccionamientoCalculator';
 import { formatPEN, formatDate, shareContent, triggerHaptic } from '../../utils/formatters';
 import { useApp } from '../../context/AppContext';
 import { Modal } from '../common/Modal';
 
 export const FraccionamientoSimulator: React.FC = () => {
-  const { saveSimulation } = useApp();
+  const { saveSimulation, savedSimulations } = useApp();
 
   const [diasExceso, setDiasExceso] = useState<number>(45);
+  const [tipoInfraccion, setTipoInfraccion] = useState<Exclude<MultaCalculationParams['tipoInfraccion'], 'laboral_sin_autorizacion'>>('exceso_permanencia');
   const [selectedUitYear, setSelectedUitYear] = useState<number>(CURRENT_UIT_YEAR);
-  const [cuotaInicialPercent, setCuotaInicialPercent] = useState<number>(10);
+  const [cuotaInicialPercent, setCuotaInicialPercent] = useState<number>(5);
   const [numeroCuotas, setNumeroCuotas] = useState<number>(6);
   const [showTableModal, setShowTableModal] = useState<boolean>(false);
   const [savedFeedback, setSavedFeedback] = useState<boolean>(false);
@@ -32,21 +34,16 @@ export const FraccionamientoSimulator: React.FC = () => {
   const totalMulta = useMemo(() => {
     return calculateMulta({
       diasExceso,
-      tipoInfraccion: 'exceso_permanencia',
+      tipoInfraccion,
       uitYear: selectedUitYear,
-      porcentajeDiarioUit: 0.1 // 0.1% of UIT per day
+      porcentajeDiarioUit: MULTA_TIPOS[tipoInfraccion].porcentajeDiarioUit
     });
-  }, [diasExceso, selectedUitYear]);
+  }, [diasExceso, selectedUitYear, tipoInfraccion]);
 
   const cuotaInicialCalculada = (totalMulta * cuotaInicialPercent) / 100;
 
   const simulation = useMemo(() => {
-    return simulateFraccionamiento(
-      totalMulta,
-      cuotaInicialCalculada,
-      numeroCuotas,
-      TASA_INTERES_LEGAL_MENSUAL
-    );
+    return simulateFraccionamiento(totalMulta, cuotaInicialCalculada, numeroCuotas);
   }, [totalMulta, cuotaInicialCalculada, numeroCuotas]);
 
   const handleSave = () => {
@@ -77,10 +74,10 @@ export const FraccionamientoSimulator: React.FC = () => {
           </div>
           <div>
             <h3 className="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white">
-              Cálculo de Multa por Exceso de Permanencia
+              Estimación de multa migratoria
             </h3>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400">
-              Basado en el 0.1% de la UIT vigente por día (D.L. 1350)
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              Referencia según el tipo de infracción. La liquidación oficial la emite Migraciones.
             </p>
           </div>
         </div>
@@ -105,6 +102,26 @@ export const FraccionamientoSimulator: React.FC = () => {
                 días
               </span>
             </div>
+          </div>
+
+          <div className="space-y-1.5 sm:col-span-2">
+            <label className="text-xs font-bold text-slate-700 dark:text-slate-300" htmlFor="tipo-infraccion">
+              Tipo de infracción:
+            </label>
+            <select
+              id="tipo-infraccion"
+              value={tipoInfraccion}
+              onChange={e => {
+                const value = e.target.value;
+                if (value === 'exceso_permanencia' || value === 'no_prorroga') {
+                  setTipoInfraccion(value);
+                }
+              }}
+              className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-sm font-semibold text-slate-900 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-migra-primary"
+            >
+              <option value="exceso_permanencia">{MULTA_TIPOS.exceso_permanencia.label}</option>
+              <option value="no_prorroga">{MULTA_TIPOS.no_prorroga.label}</option>
+            </select>
           </div>
 
           {/* UIT Year */}
@@ -139,7 +156,7 @@ export const FraccionamientoSimulator: React.FC = () => {
           <div className="text-right">
             <span className="text-[10px] text-slate-300">Costo por día:</span>
             <div className="text-xs font-bold text-migra-accent">
-              {formatPEN((UIT_VALUES[selectedUitYear] * 0.001))} / día
+              {formatPEN(UIT_VALUES[selectedUitYear] * (MULTA_TIPOS[tipoInfraccion].porcentajeDiarioUit / 100))} / día
             </div>
           </div>
         </div>
@@ -164,7 +181,7 @@ export const FraccionamientoSimulator: React.FC = () => {
           </div>
           <input
             type="range"
-            min={10}
+            min={5}
             max={70}
             step={5}
             value={cuotaInicialPercent}
@@ -172,7 +189,7 @@ export const FraccionamientoSimulator: React.FC = () => {
             className="w-full accent-migra-secondary h-2 bg-slate-200 dark:bg-slate-700 rounded-lg cursor-pointer"
           />
           <div className="flex justify-between text-[10px] text-slate-400">
-            <span>Mínimo legal (10%)</span>
+            <span>Mínimo legal (5%)</span>
             <span>70%</span>
           </div>
         </div>
@@ -278,10 +295,10 @@ export const FraccionamientoSimulator: React.FC = () => {
 
         <ol className="space-y-2 text-xs text-slate-700 dark:text-slate-300 list-decimal list-inside leading-relaxed bg-slate-50 dark:bg-slate-900/50 p-3.5 rounded-2xl border border-slate-100 dark:border-slate-800">
           <li>
-            Paga en Págalo.pe el derecho de trámite de <strong>Fraccionamiento (Código 00677 - S/ 25.60)</strong>.
+            No hay una tasa aparte por pedir el fraccionamiento. El código 00677 es una multa, no el derecho de este trámite.
           </li>
           <li>
-            Realiza el pago de tu <strong>Cuota Inicial ({cuotaInicialPercent}% = {formatPEN(simulation.cuotaInicialElegida)})</strong> indicando tu documento de extranjería.
+            Paga la cuota inicial de la multa (mínimo 5%, en esta simulación {formatPEN(simulation.cuotaInicialElegida)}) con el código que indique la resolución o Págalo.pe al elegir el concepto de la multa.
           </li>
           <li>
             Ingresa a la <strong>Agencia Digital de Migraciones</strong> y selecciona "Fraccionamiento de Deuda" o "Mesa de Partes Virtual".
@@ -305,12 +322,25 @@ export const FraccionamientoSimulator: React.FC = () => {
         </a>
       </div>
 
+      {savedSimulations.length > 0 && (
+        <div className="bg-white dark:bg-migra-darkCard rounded-3xl p-5 border border-slate-200/80 dark:border-migra-darkBorder space-y-2">
+          <h4 className="font-extrabold text-xs text-slate-500 uppercase tracking-wider">Simulaciones guardadas en este teléfono</h4>
+          <ul className="space-y-2">
+            {savedSimulations.map((sim, index) => (
+              <li key={`${sim.totalMulta}-${sim.numeroCuotas}-${index}`} className="text-xs text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-900 rounded-xl p-3">
+                Multa {formatPEN(sim.totalMulta)} · inicial {formatPEN(sim.cuotaInicialElegida)} · {sim.numeroCuotas} cuotas de {formatPEN(sim.cuotaMensualEstimada)}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
       {/* Table Modal */}
       <Modal
         isOpen={showTableModal}
         onClose={() => setShowTableModal(false)}
         title="Cronograma de Amortización Mensual"
-        subtitle={`${simulation.numeroCuotas} cuotas estimadas - Total con Interés: ${formatPEN(simulation.totalPagarConInteres)}`}
+        subtitle={`${simulation.numeroCuotas} cuotas estimadas, sin intereses. Total: ${formatPEN(simulation.totalMulta)}. ${FRACCIONAMIENTO_RULES.norma}`}
         maxWidth="lg"
         footer={
           <button
@@ -335,9 +365,8 @@ export const FraccionamientoSimulator: React.FC = () => {
                 <tr>
                   <th className="p-2.5 text-center">N°</th>
                   <th className="p-2.5">Vencimiento</th>
-                  <th className="p-2.5 text-right">Capital</th>
-                  <th className="p-2.5 text-right">Interés</th>
-                  <th className="p-2.5 text-right font-extrabold">Total Cuota</th>
+                  <th className="p-2.5 text-right">Cuota</th>
+                  <th className="p-2.5 text-right font-extrabold">Total</th>
                   <th className="p-2.5 text-right">Saldo Restante</th>
                 </tr>
               </thead>
@@ -347,7 +376,6 @@ export const FraccionamientoSimulator: React.FC = () => {
                     <td className="p-2.5 font-bold text-center">{c.numeroCuota}</td>
                     <td className="p-2.5 font-medium">{c.fechaVencimiento}</td>
                     <td className="p-2.5 text-right">{formatPEN(c.montoCapital)}</td>
-                    <td className="p-2.5 text-right text-amber-600 dark:text-amber-400">{formatPEN(c.montoInteres)}</td>
                     <td className="p-2.5 text-right font-bold text-emerald-600 dark:text-emerald-400">
                       {formatPEN(c.montoTotalCuota)}
                     </td>

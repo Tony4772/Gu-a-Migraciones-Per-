@@ -1,6 +1,15 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
 import { triggerHaptic } from '../../utils/formatters';
+
+const modalClosers: Array<() => void> = [];
+
+export function closeTopModal(): boolean {
+  const close = modalClosers[modalClosers.length - 1];
+  if (!close) return false;
+  close();
+  return true;
+}
 
 interface ModalProps {
   isOpen: boolean;
@@ -21,14 +30,23 @@ export const Modal: React.FC<ModalProps> = ({
   footer,
   maxWidth = 'md'
 }) => {
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
+    if (!isOpen) return;
+    document.body.style.overflow = 'hidden';
+    const close = () => onCloseRef.current();
+    modalClosers.push(close);
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') close();
+    };
+    document.addEventListener('keydown', onKey);
     return () => {
       document.body.style.overflow = 'unset';
+      document.removeEventListener('keydown', onKey);
+      const index = modalClosers.lastIndexOf(close);
+      if (index >= 0) modalClosers.splice(index, 1);
     };
   }, [isOpen]);
 
@@ -42,8 +60,16 @@ export const Modal: React.FC<ModalProps> = ({
   }[maxWidth];
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-150">
+    <div
+      className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-150"
+      onClick={event => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
         className={`bg-white dark:bg-migra-darkCard w-full ${maxWidthClasses} rounded-3xl max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 dark:border-migra-darkBorder overflow-hidden animate-in zoom-in-95 duration-150`}
       >
         {/* Header */}
@@ -61,7 +87,8 @@ export const Modal: React.FC<ModalProps> = ({
               triggerHaptic();
               onClose();
             }}
-            className="p-1.5 rounded-full text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-800 transition-colors"
+            className="p-2 rounded-full text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-800 transition-colors"
+            aria-label="Cerrar"
           >
             <X className="w-5 h-5" />
           </button>

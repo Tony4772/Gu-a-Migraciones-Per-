@@ -23,7 +23,8 @@ export const BottomNav: React.FC = () => {
             <button
               key={item.id}
               onClick={() => setActiveTab(item.id)}
-              className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition-all relative ${
+              aria-current={isActive ? 'page' : undefined}
+              className={`flex flex-col items-center justify-center min-h-11 py-2 px-2.5 rounded-xl transition-all relative ${
                 isActive
                   ? 'text-migra-secondary dark:text-rose-400 font-bold scale-105'
                   : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
@@ -37,7 +38,7 @@ export const BottomNav: React.FC = () => {
                   </span>
                 )}
               </div>
-              <span className="text-[11px] mt-0.5 tracking-tight">{item.label}</span>
+              <span className="text-xs mt-0.5 tracking-tight">{item.label}</span>
               {isActive && (
                 <span className="w-1.5 h-1.5 bg-migra-secondary dark:bg-rose-400 rounded-full mt-0.5 animate-pulse" />
               )}

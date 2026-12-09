@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   Share2,
@@ -49,6 +49,12 @@ export const TramiteDetailView: React.FC<TramiteDetailViewProps> = ({
     userNotes: '',
     updatedAt: new Date().toISOString()
   };
+  const [notesDraft, setNotesDraft] = useState(currentChecklist.userNotes);
+  const notesTimer = useRef<number | null>(null);
+
+  useEffect(() => {
+    setNotesDraft(currentChecklist.userNotes);
+  }, [tramite.id, currentChecklist.userNotes]);
 
   const totalReqs = tramite.requirements.length;
   const completedReqsCount = currentChecklist.completedRequirements.length;
@@ -119,13 +125,15 @@ export const TramiteDetailView: React.FC<TramiteDetailViewProps> = ({
         {tramite.pagaloFee && (
           <div className="pt-3 border-t border-slate-100 dark:border-migra-darkBorder flex items-center justify-between gap-3">
             <div>
-              <span className="text-[10px] text-slate-400 uppercase tracking-wider block">Tasa de Pago</span>
+              <span className="text-xs text-slate-400 uppercase tracking-wider block">Tasa de pago</span>
               <span className="font-extrabold text-base text-slate-900 dark:text-white">
-                {formatPEN(tramite.pagaloFee.amount)}
+                {tramite.pagaloFee.gratuito ? 'Gratuito' : formatPEN(tramite.pagaloFee.amount)}
               </span>
-              <span className="text-[11px] text-slate-500 ml-1.5 font-mono font-medium">
-                (Cód. {tramite.pagaloFee.code})
-              </span>
+              {tramite.pagaloFee.code && (
+                <span className="text-xs text-slate-500 ml-1.5 font-mono font-medium">
+                  (Cód. {tramite.pagaloFee.code})
+                </span>
+              )}
             </div>
 
             <button
@@ -271,8 +279,13 @@ export const TramiteDetailView: React.FC<TramiteDetailViewProps> = ({
               Mis Notas y Recordatorios Personales:
             </h4>
             <textarea
-              value={currentChecklist.userNotes}
-              onChange={e => setTramiteNotes(tramite.id, e.target.value)}
+              value={notesDraft}
+              onChange={e => {
+                const value = e.target.value;
+                setNotesDraft(value);
+                if (notesTimer.current) window.clearTimeout(notesTimer.current);
+                notesTimer.current = window.setTimeout(() => setTramiteNotes(tramite.id, value), 400);
+              }}
               placeholder="Ej: Tengo cita el jueves a las 10am en Breña, llevar 2 copias del DNI..."
               rows={3}
               className="w-full text-xs p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 focus:outline-hidden focus:ring-2 focus:ring-migra-primary resize-none"

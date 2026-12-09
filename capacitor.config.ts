@@ -1,7 +1,7 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'com.migraperu.app',
+  appId: 'com.ebyzom.guiamigraccionesperu',
   appName: 'Guía Migraciones Perú',
   webDir: 'dist',
   server: {
@@ -9,7 +9,7 @@ const config: CapacitorConfig = {
   },
   plugins: {
     LocalNotifications: {
-      smallIcon: 'ic_stat_icon_config_sample',
+      smallIcon: 'ic_stat_notification',
       iconColor: '#0B2840'
     },
     StatusBar: {

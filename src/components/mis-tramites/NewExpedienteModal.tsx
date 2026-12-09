@@ -9,13 +9,15 @@ interface NewExpedienteModalProps {
   onClose: () => void;
   onSave: (exp: Omit<ExpedienteUsuario, 'id' | 'fechaCreacion'>) => void;
   initialTramite?: Tramite;
+  editing?: ExpedienteUsuario | null;
 }
 
 export const NewExpedienteModal: React.FC<NewExpedienteModalProps> = ({
   isOpen,
   onClose,
   onSave,
-  initialTramite
+  initialTramite,
+  editing
 }) => {
   const [tramiteId, setTramiteId] = useState(initialTramite?.id || TRAMITES_LIST[0].id);
   const [numeroExpediente, setNumeroExpediente] = useState('');
@@ -32,10 +34,32 @@ export const NewExpedienteModal: React.FC<NewExpedienteModalProps> = ({
   const selectedTramiteObj = TRAMITES_LIST.find(t => t.id === tramiteId) || TRAMITES_LIST[0];
 
   useEffect(() => {
-    if (isOpen && initialTramite) {
-      setTramiteId(initialTramite.id);
+    if (!isOpen) return;
+    setError('');
+    if (editing) {
+      setTramiteId(editing.tramiteId);
+      setNumeroExpediente(editing.numeroExpediente ?? '');
+      setCodigoVerificacion(editing.codigoVerificacion ?? '');
+      setFechaCita(editing.fechaCita ?? '');
+      setFechaVencimientoResidencia(editing.fechaVencimientoResidencia ?? '');
+      setEstado(editing.estado);
+      setComprobantePagoNumero(editing.comprobantePagoNumero ?? '');
+      setMontoPagado(editing.montoPagado !== undefined ? String(editing.montoPagado) : '');
+      setNotas(editing.notas);
+      setRecordatorioActivo(editing.recordatorioActivo);
+      return;
     }
-  }, [initialTramite, isOpen]);
+    setTramiteId(initialTramite?.id || TRAMITES_LIST[0].id);
+    setNumeroExpediente('');
+    setCodigoVerificacion('');
+    setFechaCita('');
+    setFechaVencimientoResidencia('');
+    setEstado('en_preparacion');
+    setComprobantePagoNumero('');
+    setMontoPagado('');
+    setNotas('');
+    setRecordatorioActivo(true);
+  }, [isOpen, editing, initialTramite]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -83,7 +107,7 @@ export const NewExpedienteModal: React.FC<NewExpedienteModalProps> = ({
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title="Registrar Trámite en Mi Carpeta"
+      title={editing ? 'Editar trámite de Mi Carpeta' : 'Registrar Trámite en Mi Carpeta'}
       subtitle="Guarda tu número de expediente, citas y comprobantes"
       maxWidth="md"
     >

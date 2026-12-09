@@ -33,7 +33,7 @@ export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({ isOpen, 
             <strong>Guía Migraciones Perú</strong> es una aplicación informativa, didáctica y de asistencia ciudadana creada, desarrollada y de titularidad exclusiva de la persona jurídica <strong>EBYZOM E.I.R.L.</strong> Todos los derechos de propiedad intelectual, autoría, compilación de datos y diseño pertenecen a <strong>EBYZOM E.I.R.L.</strong>
           </p>
           <p className="bg-amber-500/10 p-2.5 rounded-xl text-amber-900 dark:text-amber-200 border border-amber-500/20 font-medium">
-            <strong>Descargo de Responsabilidad:</strong> Esta aplicación NO es una aplicación oficial de la Superintendencia Nacional de Migraciones ni del Estado Peruano. No representamos a ninguna entidad gubernamental. Todos los trámites oficiales deben ser realizados exclusivamente a través de los portales gubernamentales oficiales (agenciavirtual.migraciones.gob.pe y pagalo.pe).
+            <strong>Descargo de Responsabilidad:</strong> Esta aplicación NO es una aplicación oficial de la Superintendencia Nacional de Migraciones ni del Estado Peruano. No representamos a ninguna entidad gubernamental. Todos los trámites oficiales deben ser realizados exclusivamente a través de los portales gubernamentales oficiales (www.gob.pe/migraciones y agenciavirtual.migraciones.gob.pe).
           </p>
         </section>
 
@@ -46,10 +46,10 @@ export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({ isOpen, 
           </p>
           <ul className="list-disc list-inside space-y-1 pl-1">
             <li>
-              Todos los datos introducidos por el usuario (números de expediente, notas, fechas de citas, comprobantes y cálculos de simulación) se almacenan <strong>únicamente en la memoria local de su dispositivo móvil</strong> mediante almacenamiento seguro cifrado.
+              Los expedientes, notas, fechas y simulaciones se guardan en el almacenamiento local del teléfono (Preferencias de la app). Ese almacenamiento no es un cifrado adicional de la aplicación.
             </li>
             <li>
-              <strong>No transmitimos</strong> ni vendemos su información personal a servidores externos ni a terceros.
+              Esos datos de trámites no se envían a servidores de EBYZOM. La app sí muestra anuncios de Google AdMob, que puede tratar el identificador de publicidad del dispositivo.
             </li>
             <li>
               No recopilamos contraseñas, claves SOL ni datos bancarios confidenciales.
@@ -71,6 +71,9 @@ export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({ isOpen, 
             <li>
               <strong>Vibración / Háptica:</strong> Para mejorar la experiencia de interacción táctil.
             </li>
+            <li>
+              <strong>Internet e identificador de publicidad:</strong> Para abrir enlaces oficiales y mostrar el banner de Google AdMob.
+            </li>
           </ul>
         </section>
 
@@ -79,8 +82,13 @@ export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({ isOpen, 
             4. Fuentes de Información Pública
           </h4>
           <p>
-            Toda la información sobre requisitos, tasas y procedimientos se basa en el Texto Único de Procedimientos Administrativos (TUPA) de Migraciones y el Decreto Legislativo N° 1350 y su Reglamento, de acceso público en el portal oficial del Estado Peruano (www.gob.pe/migraciones).
+            Toda la información sobre requisitos, tasas y procedimientos se basa en el Texto Único de Procedimientos Administrativos (TUPA) de Migraciones y el Decreto Legislativo N° 1350 y su Reglamento, de acceso público en los portales oficiales del Estado Peruano:
           </p>
+          <ul className="list-disc list-inside space-y-1 pl-1">
+            <li>Portal Oficial de Migraciones: https://www.gob.pe/migraciones</li>
+            <li>TUPA de Migraciones: https://www.gob.pe/institucion/migraciones/informes-publicaciones/2770424-texto-unico-de-procedimientos-administrativos-tupa</li>
+            <li>Guía Oficial de Págalo.pe (Banco de la Nación): https://www.gob.pe/7815-pagar-online-tramites-y-servicios-del-estado-pagalo-pe</li>
+          </ul>
         </section>
 
         <section className="space-y-1.5">

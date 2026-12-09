@@ -22,12 +22,14 @@ export interface RequirementItem {
 }
 
 export interface PagaloFee {
-  code: string;
+  code: string | null;
   concept: string;
   amount: number;
   currency: 'PEN';
   tupaItem: string;
   paymentUrl: string;
+  gratuito: boolean;
+  nota?: string;
 }
 
 export interface StepGuide {

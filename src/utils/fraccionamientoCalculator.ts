@@ -1,85 +1,111 @@
-import { UIT_VALUES, CURRENT_UIT_YEAR, TASA_INTERES_LEGAL_MENSUAL } from '../data/legalData';
+import {
+  UIT_VALUES,
+  CURRENT_UIT_YEAR,
+  FRACCIONAMIENTO_RULES,
+  MULTA_TIPOS
+} from '../data/legalData';
 import { MultaCalculationParams, FraccionamientoSimulationResult, CuotaCronograma } from '../types/fraccionamiento';
 
+function dailyPercent(tipo: MultaCalculationParams['tipoInfraccion']): number | null {
+  switch (tipo) {
+    case 'exceso_permanencia':
+      return MULTA_TIPOS.exceso_permanencia.porcentajeDiarioUit;
+    case 'no_prorroga':
+      return MULTA_TIPOS.no_prorroga.porcentajeDiarioUit;
+    case 'laboral_sin_autorizacion':
+      return null;
+    default: {
+      const pending: never = tipo;
+      return pending;
+    }
+  }
+}
+
 export function calculateMulta(params: MultaCalculationParams): number {
+  const percent = dailyPercent(params.tipoInfraccion);
+  if (percent === null) return 0;
   const uit = UIT_VALUES[params.uitYear] || UIT_VALUES[CURRENT_UIT_YEAR];
-  const factor = params.porcentajeDiarioUit / 100;
-  const total = params.diasExceso * (uit * factor);
+  const total = params.diasExceso * (uit * (percent / 100));
   return Math.round(total * 100) / 100;
 }
 
 export function simulateFraccionamiento(
   montoTotalMulta: number,
   cuotaInicialMonto: number,
-  numeroCuotas: number,
-  tasaInteresMensual: number = TASA_INTERES_LEGAL_MENSUAL
+  numeroCuotas: number
 ): FraccionamientoSimulationResult {
-  const cuotaInicialMinima = Math.round((montoTotalMulta * 0.10) * 100) / 100;
+  const uit = UIT_VALUES[CURRENT_UIT_YEAR];
+  const cuotaInicialMinima = Math.round(montoTotalMulta * FRACCIONAMIENTO_RULES.cuotaInicialMinimaRatio * 100) / 100;
   const cuotaInicialElegida = Math.max(cuotaInicialMonto, cuotaInicialMinima);
-  const saldoFinanciar = Math.max(0, montoTotalMulta - cuotaInicialElegida);
-  
-  const cuotasValidas = Math.min(Math.max(numeroCuotas, 2), 36);
-  
-  const capitalPorCuota = saldoFinanciar / cuotasValidas;
+  const saldoFinanciar = Math.max(0, Math.round((montoTotalMulta - cuotaInicialElegida) * 100) / 100);
+  const cuotasValidas = Math.min(
+    Math.max(numeroCuotas, FRACCIONAMIENTO_RULES.minCuotas),
+    FRACCIONAMIENTO_RULES.maxCuotas
+  );
+  const capitalPorCuota = cuotasValidas > 0 ? saldoFinanciar / cuotasValidas : 0;
   const cronograma: CuotaCronograma[] = [];
-  
-  let saldoActual = saldoFinanciar;
-  let totalInteresAcumulado = 0;
-  
   const fechaHoy = new Date();
-  
+  let saldoActual = saldoFinanciar;
+
   for (let i = 1; i <= cuotasValidas; i++) {
     const fechaVence = new Date(fechaHoy);
     const targetMonth = fechaHoy.getMonth() + i;
     fechaVence.setDate(1);
     fechaVence.setMonth(targetMonth);
     fechaVence.setDate(Math.min(fechaHoy.getDate(), new Date(fechaVence.getFullYear(), fechaVence.getMonth() + 1, 0).getDate()));
-    
-    // Interés simple sobre saldo deudor
-    const interesMes = Math.round((saldoActual * tasaInteresMensual) * 100) / 100;
-    totalInteresAcumulado += interesMes;
-    
-    const cuotaTotal = Math.round((capitalPorCuota + interesMes) * 100) / 100;
-    saldoActual = Math.max(0, Math.round((saldoActual - capitalPorCuota) * 100) / 100);
-    
+
+    const montoCapital = Math.round(capitalPorCuota * 100) / 100;
+    saldoActual = Math.max(0, Math.round((saldoActual - montoCapital) * 100) / 100);
     cronograma.push({
       numeroCuota: i,
       fechaVencimiento: fechaVence.toLocaleDateString('es-PE', { day: '2-digit', month: '2-digit', year: 'numeric' }),
-      montoCapital: Math.round(capitalPorCuota * 100) / 100,
-      montoInteres: interesMes,
-      montoTotalCuota: cuotaTotal,
+      montoCapital,
+      montoInteres: 0,
+      montoTotalCuota: montoCapital,
       saldoRestante: saldoActual
     });
   }
-  
-  const totalPagarConInteres = Math.round((cuotaInicialElegida + saldoFinanciar + totalInteresAcumulado) * 100) / 100;
+
   const cuotaMensualEstimada = cronograma.length > 0 ? cronograma[0].montoTotalCuota : 0;
-  
-  const uit = UIT_VALUES[CURRENT_UIT_YEAR];
-  const cuotaMinimaPermitida = uit * 0.03; // 3% de la UIT aprox S/ 165
-  
+  const cuotaMinimaPermitida = Math.round(uit * FRACCIONAMIENTO_RULES.cuotaMensualMinimaUitRatio * 100) / 100;
+  const deudaMinimaParaFraccionar = Math.round(uit * FRACCIONAMIENTO_RULES.deudaMinimaExcluidaUitRatio * 100) / 100;
   const mensajesValidacion: string[] = [];
   let cumple = true;
-  
-  if (cuotaInicialElegida < cuotaInicialMinima) {
+
+  if (montoTotalMulta <= deudaMinimaParaFraccionar) {
     cumple = false;
-    mensajesValidacion.push(`La cuota inicial no puede ser inferior al 10% legal (S/ ${cuotaInicialMinima.toFixed(2)}).`);
+    mensajesValidacion.push(
+      `El reglamento no admite fraccionar multas de hasta el 5% de la UIT (S/ ${deudaMinimaParaFraccionar.toFixed(2)}).`
+    );
   }
-  
+
+  if (cuotaInicialMonto > 0 && cuotaInicialMonto < cuotaInicialMinima) {
+    cumple = false;
+    mensajesValidacion.push(
+      `La cuota inicial no puede ser menor al 5% de la deuda (S/ ${cuotaInicialMinima.toFixed(2)}). La simulación usa ese mínimo.`
+    );
+  }
+
   if (cuotaMensualEstimada < cuotaMinimaPermitida && saldoFinanciar > 0) {
     cumple = false;
-    mensajesValidacion.push(`Aviso: La cuota mensual estimada (S/ ${cuotaMensualEstimada.toFixed(2)}) es cercana al mínimo legal de 3% de la UIT (S/ ${cuotaMinimaPermitida.toFixed(2)}). Te sugerimos reducir el número de cuotas.`);
+    mensajesValidacion.push(
+      `Cada cuota debe ser de al menos el 2% de la UIT (S/ ${cuotaMinimaPermitida.toFixed(2)}). Reduce el número de cuotas.`
+    );
   }
-  
+
+  mensajesValidacion.push(
+    'Estimación referencial, sin intereses. El cronograma oficial lo fija Migraciones en la resolución que aprueba el fraccionamiento.'
+  );
+
   return {
     totalMulta: montoTotalMulta,
     cuotaInicialMinima,
-    cuotaInicialElegida,
-    saldoFinanciar: Math.round(saldoFinanciar * 100) / 100,
+    cuotaInicialElegida: Math.round(cuotaInicialElegida * 100) / 100,
+    saldoFinanciar,
     numeroCuotas: cuotasValidas,
     cuotaMensualEstimada,
-    interesMensualAplicado: tasaInteresMensual,
-    totalPagarConInteres,
+    interesMensualAplicado: 0,
+    totalPagarConInteres: Math.round(montoTotalMulta * 100) / 100,
     cronograma,
     cumpleRequisitosLegales: cumple,
     mensajesValidacion
